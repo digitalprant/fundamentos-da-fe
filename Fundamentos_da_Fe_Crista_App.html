@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>Fundamentos da Fé Cristã</title>
+
+<!-- ===== PWA / iOS / Android meta tags ===== -->
+<meta name="theme-color" content="#1E4A38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fé Cristã">
+<meta name="description" content="Curso de discipulado: Fundamentos da Fé Cristã. Estude offline, no seu ritmo.">
+<link rel="apple-touch-icon" id="appleTouchIcon">
+<link rel="icon" id="faviconLink">
+<link rel="manifest" id="manifestLink">
+
+<style>
+  :root{
+    /* Paleta sincronizada com o e-book: verde-floresta + dourado */
+    --navy:#1E4A38;
+    --navy-dark:#12302B;
+    --gold:#B8863E;
+    --gold-light:#D9A54A;
+    --green:#5C7A4A;
+    --green-dark:#45613A;
+    --bg:#FAF8F3;
+    --card:#FFFFFF;
+    --text:#2B2B28;
+    --text-light:#6B6558;
+    --border:#E3DFD3;
+    --danger:#B3261E;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(30,74,56,0.08);
+    --shadow-lg:0 12px 30px rgba(30,74,56,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+    overscroll-behavior-y:none;
+  }
+  h1,h2,h3,h4{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--navy);
+    margin:0 0 8px;
+    line-height:1.25;
+  }
+  p{line-height:1.65;margin:0 0 14px;color:var(--text);}
+  button{font-family:inherit;cursor:pointer;}
+  a{color:var(--navy);}
+  ::selection{background:rgba(140,98,33,0.25);}
+
+  /* ===== App shell ===== */
+  #app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ===== Lock screen ===== */
+  #lockScreen{
+    position:fixed;inset:0;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 65%,#0A1F1A 100%);
+    display:flex;align-items:center;justify-content:center;
+    z-index:999;
+    padding:24px;
+  }
+  .lock-card{
+    width:100%;max-width:380px;
+    background:rgba(255,255,255,0.98);
+    border-radius:20px;
+    padding:36px 28px 30px;
+    box-shadow:var(--shadow-lg);
+    text-align:center;
+    animation:riseIn .5s ease;
+  }
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .lock-icon{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+    font-size:30px;color:#fff;
+    box-shadow:0 6px 16px rgba(140,98,33,0.35);
+  }
+  .lock-card h1{font-size:22px;margin-bottom:4px;}
+  .lock-sub{color:var(--text-light);font-size:15px;margin-bottom:26px;line-height:1.5;}
+  .lock-input{
+    width:100%;
+    padding:14px 16px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    font-size:16px;
+    letter-spacing:2px;
+    text-align:center;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .lock-input:focus{border-color:var(--navy);}
+  .lock-error{
+    color:var(--danger);
+    font-size:13px;
+    min-height:18px;
+    margin-bottom:8px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;
+    padding:14px 18px;
+    border:none;border-radius:10px;
+    font-size:15px;font-weight:600;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-gold{background:var(--gold);color:#fff;}
+  .btn-green{background:var(--green);color:#fff;}
+  .btn-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+  .btn-danger-outline{background:transparent;border:1.5px solid var(--danger);color:var(--danger);}
+  .btn-sm{padding:10px 14px;font-size:13px;width:auto;}
+  .lock-hint{
+    margin-top:22px;
+    font-size:11.5px;
+    color:#A9C2B3;
+    border-top:1px solid var(--border);
+    padding-top:14px;
+  }
+
+  /* ===== Header ===== */
+  .app-header{
+    position:sticky;top:0;z-index:20;
+    background:var(--navy);
+    color:#fff;
+    padding:18px 20px 16px;
+    display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  }
+  .app-header .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+  }
+  .app-header h2{color:#fff;font-size:17px;margin:0;}
+  .app-header .subtitle{font-size:11px;color:#BFD6C7;font-family:inherit;}
+  .header-btn{
+    background:rgba(255,255,255,0.12);
+    border:none;color:#fff;
+    width:36px;height:36px;border-radius:9px;
+    font-size:15px;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ===== Views ===== */
+  .view{display:none;flex:1;padding:18px 18px 100px;animation:fadeIn .25s ease;}
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  /* Home */
+  .welcome-card{
+    background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+    color:#fff;border-radius:var(--radius);
+    padding:22px;margin-bottom:20px;
+    box-shadow:var(--shadow);
+  }
+  .welcome-card h3{color:#fff;font-size:19px;}
+  .welcome-card p{color:#CFE0D3;font-size:14.5px;margin-bottom:16px;line-height:1.5;}
+  .progress-bar-track{
+    width:100%;height:9px;border-radius:6px;
+    background:rgba(255,255,255,0.18);
+    overflow:hidden;margin-bottom:8px;
+  }
+  .progress-bar-fill{
+    height:100%;border-radius:6px;
+    background:linear-gradient(90deg,var(--gold-light),var(--gold));
+    transition:width .4s ease;
+  }
+  .progress-label{font-size:12px;color:#BFD6C7;}
+  .continue-btn{margin-top:16px;}
+
+  .stat-row{display:flex;gap:12px;margin-bottom:20px;}
+  .stat-box{
+    flex:1;background:var(--card);border-radius:var(--radius);
+    padding:14px;text-align:center;box-shadow:var(--shadow);
+    border:1px solid var(--border);
+  }
+  .stat-box .num{font-size:22px;font-weight:700;color:var(--navy);font-family:Georgia,serif;}
+  .stat-box .lbl{font-size:11px;color:var(--text-light);margin-top:2px;}
+
+  .section-title{
+    font-size:14px;text-transform:uppercase;letter-spacing:0.6px;
+    color:var(--text-light);margin:22px 0 12px;font-weight:700;
+  }
+
+  /* Lesson list */
+  .lesson-card{
+    background:var(--card);border-radius:var(--radius);
+    padding:16px;margin-bottom:12px;
+    display:flex;align-items:center;gap:14px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    border-left:4px solid var(--navy);
+    transition:transform .12s ease;
+  }
+  .lesson-card:active{transform:scale(0.98);}
+  .lesson-card.done{border-left-color:var(--green);}
+  .lesson-num{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    background:#EAF1E6;color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-family:Georgia,serif;
+  }
+  .lesson-card.done .lesson-num{background:var(--green);color:#fff;}
+  .lesson-info{flex:1;min-width:0;}
+  .lesson-info h4{font-size:15px;margin-bottom:2px;color:var(--text);}
+  .lesson-info .desc{font-size:13.5px;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lesson-check{font-size:18px;color:var(--green);flex-shrink:0;}
+
+  /* Lesson reader */
+  .reader-header{margin-bottom:6px;}
+  .reader-tag{
+    display:inline-block;background:#EDE3D3;color:var(--gold);
+    font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;margin-bottom:10px;
+  }
+  .reader-body h3{font-size:18px;margin-top:24px;color:var(--navy);}
+  .reader-body p{font-size:16.5px;line-height:1.7;}
+  .verse-box{
+    background:#F1F6F2;border-left:4px solid var(--green);
+    border-radius:8px;padding:14px 16px;margin:16px 0;
+    font-size:15.5px;color:var(--green-dark);font-style:italic;line-height:1.55;
+  }
+  .verse-box .vb-label{display:block;font-style:normal;font-weight:700;margin-bottom:6px;color:var(--green-dark);}
+  .verse-box .vb-ref{display:block;font-style:normal;font-weight:700;text-align:right;margin-top:8px;font-size:13.5px;}
+  .reflect-box{
+    background:#FBF3E6;border-left:4px solid var(--gold);
+    border-radius:8px;padding:14px 16px;margin:16px 0;
+    font-size:15px;color:#6B4A17;line-height:1.55;
+  }
+  .reflect-box strong{display:block;margin-bottom:4px;color:var(--gold);}
+  .group-box{
+    background:#EEF3EE;border-left:4px solid var(--navy);
+    border-radius:8px;padding:14px 16px;margin:16px 0;
+    font-size:15px;color:#233F35;line-height:1.55;
+  }
+  .group-box strong{display:block;margin-bottom:4px;color:var(--navy);}
+  .reflect-box ul, .group-box ul{margin:6px 0 0;padding-left:18px;}
+  .reflect-box li, .group-box li{margin-bottom:6px;line-height:1.5;}
+
+  .section-heading{
+    display:flex;align-items:center;gap:8px;
+    font-size:15.5px;font-weight:700;color:var(--navy);
+    margin:24px 0 10px;
+  }
+  .section-heading .diamond{color:var(--gold);font-size:13px;}
+
+  .apply-box{
+    background:#EAF1E3;border:1px solid #B9CFA8;border-radius:10px;
+    padding:14px 16px;margin:0 0 4px;
+  }
+  .apply-item{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:15px;color:#2E4023;line-height:1.55;margin-bottom:4px;
+    cursor:pointer;padding:6px;border-radius:8px;
+    transition:background .15s ease;user-select:none;
+  }
+  .apply-item:active{background:rgba(92,122,74,0.15);}
+  .apply-item:last-child{margin-bottom:0;}
+  .apply-item .tick{
+    flex-shrink:0;width:20px;height:20px;border-radius:50%;
+    border:2px solid #5C7A4A;background:transparent;color:transparent;
+    font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:all .15s ease;
+  }
+  .apply-item .tick.on{background:#5C7A4A;color:#fff;}
+  .apply-item.checked .apply-text{text-decoration:line-through;color:#7E8F74;}
+
+  .weekly-hint{font-size:13.5px;color:var(--text-light);font-style:italic;margin-bottom:10px;}
+  .weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .day-card{
+    background:#fff;border:1px solid var(--border);border-radius:8px;
+    padding:9px 11px;cursor:pointer;transition:all .15s ease;user-select:none;
+  }
+  .day-card:active{transform:scale(0.97);}
+  .day-card.checked{background:#EAF1E3;border-color:#B9CFA8;}
+  .day-card.today{border-color:var(--gold);border-width:2px;padding:8px 10px;}
+  .day-top{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+  .day-card .day-num{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.3px;}
+  .today-badge{
+    font-size:9px;font-weight:700;background:var(--gold);color:#fff;
+    padding:1.5px 6px;border-radius:9px;letter-spacing:.3px;
+  }
+  .day-check{color:#5C7A4A;font-weight:700;font-size:13px;}
+  .day-card .day-ref{font-size:14px;font-weight:700;color:var(--navy);margin:2px 0 3px;}
+  .day-card .day-desc{font-size:13px;color:var(--text-light);line-height:1.45;}
+
+  .memorize-box{
+    background:var(--navy);border-radius:10px;padding:18px 16px;margin-top:6px;text-align:center;
+  }
+  .memorize-box .label{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:700;text-transform:uppercase;}
+  .memorize-box .text{font-size:15.5px;color:#fff;font-style:italic;line-height:1.55;margin:10px 0;}
+  .memorize-box .ref{font-size:12.5px;color:var(--gold);font-weight:700;}
+  .memo-btn{
+    margin-top:14px;background:var(--gold);color:#1a2e26;border:none;
+    padding:9px 20px;border-radius:20px;font-weight:700;font-size:13px;
+    cursor:pointer;font-family:inherit;transition:background .15s ease;
+  }
+  .memo-btn.on{background:#4a6b3a;color:#fff;}
+
+  .notes-area{
+    width:100%;min-height:110px;
+    border:1.5px solid var(--border);border-radius:10px;
+    padding:12px;font-size:15.5px;line-height:1.5;font-family:inherit;
+    resize:vertical;outline:none;background:#fff;
+  }
+  .notes-area:focus{border-color:var(--navy);}
+  .notes-label{font-size:14px;font-weight:600;color:var(--navy);margin:22px 0 8px;display:block;}
+  .notes-saved{font-size:11px;color:var(--text-light);margin-top:6px;}
+
+  .complete-toggle{
+    margin-top:20px;
+  }
+
+  .reader-footer-nav{
+    display:flex;gap:10px;margin-top:30px;
+    border-top:1px solid var(--border);padding-top:18px;
+  }
+  .nav-arrow{
+    flex:1;padding:13px 10px;border-radius:10px;
+    border:1.5px solid var(--border);background:#fff;
+    font-size:13px;font-weight:600;color:var(--navy);
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    text-align:center;
+  }
+  .nav-arrow small{font-weight:400;color:var(--text-light);font-size:11px;}
+  .nav-arrow:disabled{opacity:0.35;}
+  .nav-arrow.next-active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .nav-arrow.next-active small{color:#BFD6C7;}
+
+  /* Progress tab */
+  .progress-lesson-row{
+    display:flex;align-items:center;gap:10px;
+    padding:11px 0;border-bottom:1px solid var(--border);
+  }
+  .progress-lesson-row:last-child{border-bottom:none;}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--border);flex-shrink:0;}
+  .dot.done{background:var(--green);}
+  .progress-lesson-row span{font-size:14.5px;flex:1;}
+  .progress-lesson-row .pct{font-size:11px;color:var(--text-light);}
+
+  /* Settings */
+  .settings-card{
+    background:var(--card);border-radius:var(--radius);
+    padding:18px;margin-bottom:16px;box-shadow:var(--shadow);
+    border:1px solid var(--border);
+  }
+  .settings-card h4{font-size:15px;margin-bottom:6px;}
+  .settings-card .hint{font-size:13.5px;color:var(--text-light);margin-bottom:14px;}
+  .settings-row{display:flex;gap:10px;}
+  .settings-row .btn{flex:1;}
+  input[type=file]{display:none;}
+
+  /* Bottom nav */
+  .bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;
+    max-width:480px;margin:0 auto;
+    background:#fff;border-top:1px solid var(--border);
+    display:flex;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -2px 12px rgba(0,0,0,0.05);
+    z-index:15;
+  }
+  .nav-btn{
+    flex:1;background:none;border:none;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 2px;border-radius:10px;color:var(--text-light);
+  }
+  .nav-btn .icon{font-size:19px;}
+  .nav-btn .lbl{font-size:11.5px;font-weight:600;}
+  .nav-btn.active{color:var(--navy);}
+  .nav-btn.active .icon{transform:translateY(-1px);}
+
+  /* Toast */
+  #toastWrap{
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    z-index:9999;display:flex;flex-direction:column;gap:8px;
+    width:calc(100% - 40px);max-width:420px;pointer-events:none;
+  }
+  .toast{
+    background:var(--green);color:#fff;
+    padding:13px 16px;border-radius:10px;
+    font-size:13.5px;font-weight:600;
+    box-shadow:0 8px 20px rgba(46,125,50,0.35);
+    display:flex;align-items:center;gap:10px;
+    animation:toastIn .3s ease, toastOut .3s ease 2.4s forwards;
+  }
+  .toast.warn{background:var(--gold);box-shadow:0 8px 20px rgba(140,98,33,0.35);}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(-14px);}}
+
+  /* Empty state */
+  .empty-state{text-align:center;padding:40px 20px;color:var(--text-light);}
+  .empty-state .em-icon{font-size:34px;margin-bottom:10px;}
+
+  ::-webkit-scrollbar{width:0;height:0;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOCK SCREEN ===================== -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">✝</div>
+    <h1>Fundamentos da Fé Cristã</h1>
+    <div class="lock-sub">Insira sua chave de acesso para liberar o curso neste dispositivo.</div>
+    <input type="text" id="licenseInput" class="lock-input" placeholder="CHAVE DE ACESSO" maxlength="20" autocomplete="off" autocapitalize="characters">
+    <div class="lock-error" id="licenseError"></div>
+    <button class="btn btn-gold" id="unlockBtn">Desbloquear Acesso</button>
+    <div class="lock-hint">A chave é fornecida pela sua igreja, professor(a) ou pelo curso adquirido. O acesso é liberado uma única vez por dispositivo.<br><br>⚠️ Se o botão não responder ao tocar, abra este link direto no <strong>Chrome ou Safari</strong> (em vez de dentro do WhatsApp ou outro app de mensagens).<br><span id="lockBuildStamp" style="font-family:monospace;">Build: —</span></div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" style="display:none;">
+
+  <div class="app-header">
+    <div class="brand">
+      <div class="brand-mark">✝</div>
+      <div>
+        <h2>Fé Cristã</h2>
+        <div class="subtitle" id="headerSubtitle">Fundamentos da Fé Cristã</div>
+      </div>
+    </div>
+    <button class="header-btn" id="headerLockBtn" title="Sair / Bloquear">🔒</button>
+  </div>
+
+  <!-- ---------- HOME ---------- -->
+  <div class="view active" id="view-home">
+    <div class="welcome-card">
+      <h3>Bem-vindo(a) de volta</h3>
+      <p>Continue sua jornada de estudo dos fundamentos da fé cristã, um passo de cada vez.</p>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="homeProgressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="homeProgressLabel">0 de 9 lições concluídas</div>
+      <button class="btn btn-gold continue-btn" id="continueBtn">Continuar Estudo →</button>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num" id="statDone">0</div>
+        <div class="lbl">Concluídas</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statPct">0%</div>
+        <div class="lbl">Progresso</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statNotes">0</div>
+        <div class="lbl">Anotações</div>
+      </div>
+    </div>
+
+    <div class="section-title">Módulos do Curso</div>
+    <div id="homeLessonList"></div>
+  </div>
+
+  <!-- ---------- ESTUDOS ---------- -->
+  <div class="view" id="view-lessons">
+    <div class="section-title" style="margin-top:4px;">Todas as Lições</div>
+    <div id="fullLessonList"></div>
+  </div>
+
+  <!-- ---------- LEITOR DE LIÇÃO ---------- -->
+  <div class="view" id="view-reader">
+    <button class="btn btn-outline btn-sm" id="backToListBtn" style="margin-bottom:16px;">← Voltar</button>
+    <div class="reader-header">
+      <span class="reader-tag" id="readerTag">Módulo 1</span>
+      <h1 id="readerTitle">Título da Lição</h1>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+
+    <label class="notes-label">📝 Minhas anotações</label>
+    <textarea class="notes-area" id="notesArea" placeholder="Escreva aqui suas reflexões, perguntas e aprendizados sobre esta lição..."></textarea>
+    <div class="notes-saved" id="notesSaved">&nbsp;</div>
+
+    <button class="btn btn-green complete-toggle" id="completeBtn">✓ Marcar como Concluída</button>
+
+    <div class="reader-footer-nav">
+      <button class="nav-arrow" id="prevBtn">
+        <span>← Anterior</span>
+        <small id="prevLbl"></small>
+      </button>
+      <button class="nav-arrow" id="nextBtn">
+        <span>Próximo →</span>
+        <small id="nextLbl"></small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ---------- PROGRESSO ---------- -->
+  <div class="view" id="view-progress">
+    <div class="section-title" style="margin-top:4px;">Seu Progresso</div>
+    <div class="welcome-card" style="background:linear-gradient(135deg,var(--green-dark),var(--green));">
+      <h3 id="progHeadline">0% concluído</h3>
+      <p id="progSub">Continue firme nos estudos.</p>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progFill" style="width:0%;background:linear-gradient(90deg,#fff,#D9A54A);"></div></div>
+    </div>
+    <div class="settings-card">
+      <h4>Detalhamento por lição</h4>
+      <div id="progressList"></div>
+    </div>
+  </div>
+
+  <!-- ---------- CONFIGURAÇÕES ---------- -->
+  <div class="view" id="view-settings">
+    <div class="section-title" style="margin-top:4px;">Backup e Restauração</div>
+    <div class="settings-card">
+      <h4>💾 Exportar Backup</h4>
+      <div class="hint">Baixe um arquivo .json com todo o seu progresso e anotações para guardar em segurança.</div>
+      <button class="btn btn-primary" id="exportBtn">Exportar Backup (.json)</button>
+    </div>
+    <div class="settings-card">
+      <h4>📥 Importar Backup</h4>
+      <div class="hint">Restaure seu progresso e anotações a partir de um arquivo .json exportado anteriormente.</div>
+      <button class="btn btn-outline" id="importBtn">Importar Backup (.json)</button>
+      <input type="file" id="importFile" accept="application/json">
+    </div>
+
+    <div class="section-title">Conta</div>
+    <div class="settings-card">
+      <h4>Status</h4>
+      <div class="hint">Dispositivo liberado com chave de acesso válida.</div>
+      <div class="settings-row">
+        <button class="btn btn-danger-outline" id="resetProgressBtn">Zerar progresso</button>
+        <button class="btn btn-primary" id="logoutBtn">Sair / Bloquear App</button>
+      </div>
+    </div>
+
+    <div class="section-title">Sobre</div>
+    <div class="settings-card">
+      <h4>Fundamentos da Fé Cristã</h4>
+      <div class="hint">Aplicativo de discipulado com os 15 estudos completos. Versão 1.0. Todos os dados ficam salvos apenas neste dispositivo — use o backup para não perder seu progresso.</div>
+      <div class="hint" style="margin-top:10px;">Autoria e redação: Antonio de Souza · Produção: DigitalPrant. Obra adaptada e reelaborada, com nova redação teológica e autoria própria, a partir da estrutura temática de um curso de discipulado clássico.</div>
+      <div class="hint" id="buildStamp" style="margin-top:8px;font-family:monospace;">Build: —</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-view="home"><span class="icon">🏠</span><span class="lbl">Início</span></button>
+    <button class="nav-btn" data-view="lessons"><span class="icon">📖</span><span class="lbl">Estudos</span></button>
+    <button class="nav-btn" data-view="progress"><span class="icon">📊</span><span class="lbl">Progresso</span></button>
+    <button class="nav-btn" data-view="settings"><span class="icon">⚙️</span><span class="lbl">Config</span></button>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================
+     0. CONFIGURAÇÃO / CHAVE DE LICENÇA
+  ===================================================== */
+  const ACCESS_KEY = "DIGITAL";
+  const LS_UNLOCK_KEY = "ffc_unlocked";
+  const LS_PREFIX = "ffc_";
+  const BUILD_ID = "2026-08-22-r5";
+  console.log('[Fundamentos da Fé Cristã] build ' + BUILD_ID + ' carregado.');
+  document.addEventListener('DOMContentLoaded', function(){
+    const lb = document.getElementById('lockBuildStamp');
+    if(lb) lb.textContent = 'Build: ' + BUILD_ID;
+  });
+  if(document.readyState !== 'loading'){
+    const lb2 = document.getElementById('lockBuildStamp');
+    if(lb2) lb2.textContent = 'Build: ' + BUILD_ID;
+  }
+
+  /* =====================================================
+     1. CONTEÚDO DO CURSO
+  ===================================================== */
+  const LESSONS = [
+    {
+      id: 1,
+      module: "Módulo 1",
+      title: "Quem É Jesus Cristo?",
+      desc: "A identidade de Jesus como Deus e Salvador",
+      verseRef: "João 20.31",
+      verseText: "\"Estes, porém, foram escritos para que creiais que Jesus é o Cristo, o Filho de Deus.\"",
+      personal: [
+        "Se alguém lhe perguntasse hoje \"quem é Jesus para você?\", o que você responderia (com suas próprias palavras)?",
+        "Existe alguma diferença entre saber sobre Jesus e conhecer a Jesus pessoalmente? Como você O conhece? Você já O conhece?"
+      ],
+      group: [
+        "Dos testemunhos bíblicos apresentados neste estudo, qual mais impressionou o grupo, e por quê?",
+        "De que forma a divindade e a humanidade de Jesus, unidas em uma só pessoa, tornam possível a nossa salvação?"
+      ],
+      body: `
+        <p>Toda jornada de discipulado começa pela mesma pergunta que Jesus fez aos seus discípulos, certa vez, na região de Cesareia de Filipe: "Quem dizeis vós que eu sou?" (Mateus 16.15). Antes de tratarmos de qualquer prática cristã — oração, leitura bíblica, participação na igreja —, precisamos parar diante dessa pergunta, porque a resposta a ela determina todo o resto da vida de fé.</p>
+        <p>A Bíblia não nos deixa adivinhar quem é Jesus. Ela reúne o testemunho de pessoas que conviveram com Ele, ouviram suas palavras e testemunharam seus atos. João Batista o reconheceu como "o Cordeiro de Deus, que tira o pecado do mundo" (João 1.29). Simão Pedro confessou que Ele era "o Cristo, o Filho do Deus vivo" (Mateus 16.16). Até um centurião romano, ao ver como Jesus morreu na cruz, declarou: "Verdadeiramente, este era Filho de Deus" (Mateus 27.54).</p>
+        <p>Mais importante do que o que outros disseram é o que o próprio Jesus afirmou sobre si mesmo. Ele se revelou como "o pão da vida" (João 6.35), "a luz do mundo" (João 8.12), "a porta" (João 10.9), "o bom pastor" (João 10.11) e disse abertamente que Ele e o Pai são um (João 10.30). Quando Filipe pediu para ver o Pai, Jesus respondeu: "Quem me vê a mim vê o Pai" (João 14.9). Essas não são palavras de um simples mestre religioso; são a auto-revelação de Deus encarnado.</p>
+        <p>Três títulos ajudam a compreender quem Ele é. "Cristo" (em hebraico, Messias) significa "Ungido", aquele que Deus separou para ser Rei, Sacerdote e Profeta de seu povo. "Filho de Deus" expressa sua igualdade essencial com o Pai — não um filho no sentido humano, mas um título de divindade plena. E "Filho do Homem", expressão usada pelo próprio Jesus com frequência, revela sua identificação plena com a humanidade: Ele é verdadeiramente Deus e verdadeiramente homem, sem confusão nem divisão dessas duas naturezas em uma só pessoa.</p>
+        <p>Por que isso importa tanto? Porque conhecer a Jesus não é acumular informação teológica, mas entrar em relacionamento com Ele. As Escrituras foram escritas, segundo o próprio Jesus, para que testemunhassem dEle (João 5.39), e o apóstolo João resume o propósito de todo o Evangelho no versículo que abre este capítulo: para que creiamos que Jesus é o Cristo, o Filho de Deus, e, crendo, tenhamos vida em seu nome.</p>
+      `,
+      apply: [
+        "Crie um Diário para anotações dos Estudos e escreva, em poucas frases, o que você aprendeu sobre Jesus nesta semana.",
+        "Separe um momento para agradecer a Deus, em oração, pela pessoa de Jesus Cristo.",
+        "Compartilhe com alguém próximo algo novo que você percebeu sobre quem Jesus é."
+      ],
+      weekly: [
+        { day: 1, ref: "Hebreus 1.1-4", desc: "Deus falou definitivamente por meio de seu Filho." },
+        { day: 2, ref: "João 14.1-9", desc: "Jesus é o caminho, a verdade e a vida." },
+        { day: 3, ref: "João 3.14-18", desc: "O plano de Deus para salvar o mundo por meio de Cristo." },
+        { day: 4, ref: "Lucas 19.1-10", desc: "Jesus veio buscar e salvar o perdido." },
+        { day: 5, ref: "João 1.1-14", desc: "O Verbo eterno que se fez carne." },
+        { day: 6, ref: "Colossenses 1.13-20", desc: "A supremacia e a grandeza de Cristo." },
+        { day: 7, ref: "Atos 4.8-12", desc: "Não há salvação em nenhum outro nome." }
+      ],
+      memorizeRef: "João 1.1",
+      memorizeText: "\"No princípio, era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.\""
+    },
+    {
+      id: 2,
+      module: "Módulo 2",
+      title: "Quem Somos Nós Diante de Deus?",
+      desc: "Criados à imagem de Deus, mas marcados pelo pecado",
+      verseRef: "Romanos 3.23",
+      verseText: "\"Todos pecaram e destituídos estão da glória de Deus.\"",
+      personal: [
+        "De que forma a ideia de ser \"criado à imagem de Deus\" muda a maneira como você vê a si mesmo e às outras pessoas?",
+        "Você já tentou, em algum momento, ganhar a aprovação de Deus por meio de boas ações? O que este estudo revela sobre essa tentativa?"
+      ],
+      group: [
+        "Por que é importante começar o discipulado reconhecendo a realidade do pecado, antes de falar sobre a salvação?",
+        "Como a promessa de um \"coração novo\" (Ezequiel 36.26) traz esperança para alguém que se reconhece pecador?"
+      ],
+      body: `
+        <p>Depois de contemplarmos quem é Jesus, é natural voltarmos o olhar para nós mesmos. E aqui a Bíblia nos surpreende: ela não começa descrevendo o ser humano por aquilo que ele conquistou ou pelo que pensa de si, mas por aquilo que Deus revela sobre sua origem e sua condição real.</p>
+        <p>Gênesis 1.27 ensina que o ser humano foi criado à imagem de Deus — dotado de racionalidade, capacidade de relacionamento e responsabilidade moral. Eclesiastes 7.29 acrescenta que fomos criados moralmente retos. Não somos, portanto, um acidente cósmico nem uma máquina biológica sem propósito: somos criaturas com dignidade, feitas para refletir o caráter do Criador.</p>
+        <p>Contudo, essa imagem foi profundamente distorcida. No jardim do Éden, Deus deu ao ser humano uma ordem clara e uma advertência igualmente clara sobre as consequências de desobedecê-la (Gênesis 2.16-17). A desobediência de Adão, representante de toda a raça humana, introduziu o pecado e a morte no mundo (Romanos 5.12) — e essa condição não ficou restrita a ele: todo ser humano nasce hoje já inclinado a desobedecer a Deus, sem conseguir, por si mesmo, mudar essa inclinação de dentro para fora. A tradição cristã chama isso de pecado original: não que cada pessoa seja tão má quanto poderia ser, mas que nenhuma parte do coração humano escapou intacta a essa distorção. Desde então, como afirma Jeremias 17.9, o coração humano é "enganoso... e desesperadamente corrupto".</p>
+        <p>É preciso compreender bem o que a Bíblia quer dizer com "morte" nesse contexto: não apenas o fim da vida física, mas, sobretudo, a separação da comunhão com Deus — a chamada morte espiritual mesmo em vida e, por fim, após a morte física, a separação eterna de Deus. Por isso, tentar resolver esse problema por meio de boas ações é insuficiente. Isaías compara nossos melhores esforços de justiça própria a "trapo de imundícia" (Isaías 64.6), e Efésios 2.8-9 deixa claro que a salvação não vem das obras, para que ninguém se glorie.</p>
+        <p>Esse diagnóstico pode parecer duro, mas ele é o primeiro passo necessário para compreendermos a boa notícia do Evangelho. Reconhecer-se pecador diante de Deus não é um exercício de autoflagelação, mas um ato de honestidade que abre espaço para a graça. E há esperança concreta: o mesmo Deus que revela nossa condição também promete transformar o coração humano. "Dar-vos-ei coração novo", diz Ezequiel 36.26, "e porei dentro de vós espírito novo".</p>
+      `,
+      apply: [
+        "Reserve um tempo de silêncio diante de Deus e confesse, com sinceridade, áreas em que reconhece falhar diante dEle.",
+        "Evite comparar sua vida moral com a de outras pessoas; compare-a, em oração, com o padrão de Deus revelado em sua Palavra.",
+        "Agradeça a Deus por Ele não nos deixar apenas diante do diagnóstico, mas oferecer também o remédio."
+      ],
+      weekly: [
+        { day: 1, ref: "Romanos 3.9-18", desc: "Não há um justo sequer diante de Deus." },
+        { day: 2, ref: "Gênesis 6.1-7", desc: "A inclinação do coração humano antes do dilúvio." },
+        { day: 3, ref: "Efésios 4.17-19", desc: "O entendimento humano entenebrecido sem Deus." },
+        { day: 4, ref: "1 João 1.5-10", desc: "Não podemos negar a realidade do pecado." },
+        { day: 5, ref: "João 3.19-21", desc: "As pessoas preferem as trevas à luz." },
+        { day: 6, ref: "Salmo 51.1-10", desc: "O pedido de um coração puro diante de Deus." },
+        { day: 7, ref: "Salmo 32.1-11", desc: "A alegria de quem é perdoado por Deus." }
+      ],
+      memorizeRef: "Ezequiel 36.26",
+      memorizeText: "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo.\""
+    },
+    {
+      id: 3,
+      module: "Módulo 3",
+      title: "Por Que Jesus Veio ao Mundo?",
+      desc: "O motivo por trás da encarnação e da cruz",
+      verseRef: "João 3.16",
+      verseText: "\"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.\"",
+      personal: [
+        "Como a ideia de que Cristo morreu \"em seu lugar\" toca pessoalmente a sua história?",
+        "O que significa, na prática do seu dia a dia, saber que o caminho até Deus foi reaberto por Cristo?"
+      ],
+      group: [
+        "Por que era necessário que alguém morresse para que a separação entre Deus e o ser humano fosse removida?",
+        "De que maneira o amor de Deus, mencionado em João 3.16, muda a forma como entendemos a cruz?"
+      ],
+      body: `
+        <p>Já vimos que Jesus é o Filho eterno de Deus e que a humanidade está separada de Deus pelo pecado. Este estudo une esses dois fios da história bíblica: por que o Filho eterno entrou no tempo, nasceu como um bebê em Belém e viveu entre seres humanos limitados e imperfeitos?</p>
+        <p>A Bíblia responde de forma direta: Ele veio por causa do nosso pecado, e não apesar dele. Isaías 59.2 explica que o pecado cria uma separação entre nós e Deus, e Romanos 6.23 resume a gravidade dessa separação: "o salário do pecado é a morte". Essa morte não é apenas física, mas a realidade eterna de estar sem Deus. Diante desse quadro, ninguém, por seus próprios méritos, poderia escapar (Romanos 3.10-23).</p>
+        <p>Foi exatamente aí que Deus agiu. "Deus enviou o seu Filho ao mundo, não para que condenasse o mundo, mas para que o mundo fosse salvo por ele" (João 3.17). E o que moveu Deus a agir dessa forma? Não méritos humanos, mas puro amor: "Deus amou o mundo de tal maneira..." (João 3.16). Na cruz, Jesus tomou sobre si os nossos pecados em seu próprio corpo (1 Pedro 2.24), sofrendo, como nosso substituto, a separação que nós deveríamos sofrer.</p>
+        <p>O resultado dessa obra é descrito por Pedro com uma expressão preciosa: Jesus morreu "para conduzir-nos a Deus" (1 Pedro 3.18). A barreira do pecado foi removida, e o caminho de acesso ao Pai foi reaberto — não por esforço humano, mas pela obra completa de Cristo na cruz. E há ainda mais: Jesus promete vida eterna e ressurreição a todo aquele que confia nEle (João 6.40).</p>
+        <p>Esse é o coração do Evangelho: Deus, movido por amor, enviou seu Filho para morrer em nosso lugar, pagando o preço que nós não poderíamos pagar, e oferecendo gratuitamente a quem crê aquilo que a justiça do próprio Deus exigia.</p>
+      `,
+      apply: [
+        "Leia devagar João 3.16 substituindo \"o mundo\" e \"todo aquele\" pelo seu próprio nome, e ore agradecendo a Deus.",
+        "Compartilhe esta semana, com alguém, o motivo pelo qual Jesus veio ao mundo.",
+        "Anote uma situação da sua vida em que você mais sente a necessidade da reconciliação que Cristo oferece."
+      ],
+      weekly: [
+        { day: 1, ref: "Isaías 53.1-12", desc: "A profecia do Servo Sofredor que carrega nossas dores." },
+        { day: 2, ref: "Romanos 5.6-11", desc: "Cristo morreu por nós quando ainda éramos pecadores." },
+        { day: 3, ref: "2 Coríntios 5.17-21", desc: "Deus reconciliou o mundo consigo por meio de Cristo." },
+        { day: 4, ref: "1 Pedro 2.21-25", desc: "Cristo levou nossos pecados sobre o madeiro." },
+        { day: 5, ref: "Gálatas 4.4-7", desc: "No tempo certo, Deus enviou seu Filho." },
+        { day: 6, ref: "1 João 4.9-10", desc: "O amor de Deus manifesto no envio de Jesus." },
+        { day: 7, ref: "Filipenses 2.5-11", desc: "Cristo se humilhou até a morte de cruz por nós." }
+      ],
+      memorizeRef: "1 Pedro 2.24",
+      memorizeText: "\"Ele mesmo levou em seu corpo, sobre o madeiro, os nossos pecados.\""
+    },
+    {
+      id: 4,
+      module: "Módulo 4",
+      title: "Como Posso Ser Salvo?",
+      desc: "Arrependimento, fé e confissão em Cristo",
+      verseRef: "Romanos 10.9",
+      verseText: "\"Se, com a tua boca, confessares a Jesus como Senhor, e, em teu coração, creres que Deus o ressuscitou dentre os mortos, serás salvo.\"",
+      personal: [
+        "Você já tomou, de forma consciente, a decisão de confiar em Cristo como seu Salvador e Senhor? Se a sua resposta for não, o que o impede agora mesmo?",
+        "Existe alguma diferença, na sua experiência, entre \"saber\" sobre a salvação e efetivamente tê-la recebido pela fé?"
+      ],
+      group: [
+        "Por que é importante entender que a salvação é dom de Deus, e não mérito humano?",
+        "Como explicar, com suas próprias palavras, a diferença entre crer intelectualmente e crer com fé salvadora?"
+      ],
+      body: `
+        <p>Depois de compreender quem é Jesus, quem somos nós e por que Cristo veio ao mundo, chegamos à pergunta mais prática de todas: como, concretamente, uma pessoa é salva? A Bíblia responde com clareza que a salvação não é uma conquista humana, mas um dom recebido pela fé.</p>
+        <p>Efésios 2.8-9 é decisivo aqui: "Pela graça sois salvos, mediante a fé, e isto não vem de vós, é dom de Deus; não é das obras, para que ninguém se glorie." A salvação começa e termina em Deus; a nós cabe recebê-la, não produzi-la. Isso liberta o coração humano de qualquer tentativa de "merecer" o que só pode ser recebido de graça.</p>
+        <p>Como se recebe esse dom? As Escrituras apontam três elementos que caminham juntos: arrependimento, fé e confissão. Arrepender-se é reconhecer o pecado e voltar-se dele, na direção de Deus (Atos 3.19). Crer é confiar plenamente na obra de Cristo — sua morte e ressurreição — como suficiente para a salvação (Romanos 10.9). E confessar é declarar publicamente, com a boca, que Jesus é Senhor, tornando visível aquilo que aconteceu no coração (Romanos 10.10).</p>
+        <p>É importante notar que essa fé não é apenas um concordar intelectual. Tiago 2.19 lembra que até os demônios creem que há um só Deus, e tremem — mas isso não os salva. A fé salvadora envolve confiança pessoal e entrega: é entregar-se inteiramente a Cristo.</p>
+        <p>Algo maravilhoso é que esta entrega vem acompanhada de uma linda promessa: todo aquele que vier a Cristo de modo nenhum será lançado fora (João 6.37).</p>
+      `,
+      apply: [
+        "Se você ainda não entregou sua vida a Cristo, este é o momento de fazê-lo em oração sincera, reconhecendo seu pecado e recebendo-O como Senhor e Salvador de sua vida.",
+        "Se você já é cristão, escreva a data ou as circunstâncias em que se lembra de ter entregue sua vida a Cristo, como testemunho e gratidão.",
+        "Compartilhe com o seu pastor, discipulador ou líder de grupo qualquer dúvida que ainda tenha sobre este passo decisivo."
+      ],
+      weekly: [
+        { day: 1, ref: "Atos 16.25-34", desc: "\"Que farei para me salvar?\" — a resposta ao carcereiro de Filipos." },
+        { day: 2, ref: "Romanos 10.5-13", desc: "A proximidade da palavra da fé." },
+        { day: 3, ref: "Efésios 2.1-10", desc: "Salvos pela graça, por meio da fé." },
+        { day: 4, ref: "Tito 3.3-7", desc: "Salvos não por obras de justiça, mas por sua misericórdia." },
+        { day: 5, ref: "João 1.10-13", desc: "O direito de se tornarem filhos de Deus." },
+        { day: 6, ref: "Apocalipse 3.14-22", desc: "Jesus bate à porta do coração." },
+        { day: 7, ref: "Romanos 5.1-2", desc: "Justificados pela fé, temos paz com Deus." }
+      ],
+      memorizeRef: "Efésios 2.8,9",
+      memorizeText: "\"Pela graça sois salvos, mediante a fé, e isto não vem de vós, é dom de Deus.\""
+    },
+    {
+      id: 5,
+      module: "Módulo 5",
+      title: "Como Ter Certeza da Minha Salvação?",
+      desc: "Segurança baseada na Palavra, não nas emoções",
+      verseRef: "1 João 5.13",
+      verseText: "\"Estas coisas vos escrevi a fim de saberdes que tendes a vida eterna, a vós outros que credes no nome do Filho de Deus.\"",
+      personal: [
+        "Você já sentiu dúvida ou insegurança sobre a sua salvação? O que este estudo trouxe de contribuição para sanar sua dúvida?",
+        "Como distinguir, na sua vida, entre um tropeço no pecado e um estilo de vida dominado pelo pecado?"
+      ],
+      group: [
+        "Por que a certeza da salvação não deve se basear em emoções, mas na Palavra de Deus?",
+        "O que significa, na prática, ter Jesus como \"advogado\" diante do Pai (1 João 2.1)?"
+      ],
+      body: `
+        <p>É comum que, mesmo depois de entregar a vida a Cristo, algumas pessoas fiquem com dúvidas: "será que Deus realmente me aceitou?" ou "eu não senti nada especial quando cri...". Este estudo trata exatamente dessa insegurança, mostrando que a certeza da salvação não depende de emoções, mas da fidelidade de Deus e da clareza de sua Palavra.</p>
+        <p>João escreve sua primeira carta justamente com esse propósito: para que os que creem no Filho de Deus saibam — não apenas esperem ou desejem, mas saibam — que têm a vida eterna (1 João 5.13). Essa certeza está ancorada em três testemunhas: a Palavra de Deus (1 João 5.10-12), o Espírito Santo, que testifica com o nosso espírito que somos filhos de Deus (Romanos 8.16), e a própria promessa de Jesus de que quem vem a Ele jamais será rejeitado (João 6.37).</p>
+        <p>As experiências de conversão variam muito de pessoa para pessoa. Em Atos 8 e 16, lemos sobre duas conversões muito diferentes: o eunuco etíope, cuja conversão se deu de forma tranquila, e o carcereiro de Filipos, marcado por grande emoção. Apesar das diferenças, ambos experimentaram a mesma alegria genuína da salvação (Atos 8.39; 16.34). A lição é clara: somos chamados a crer de formas diferentes em contextos diferentes por meio do evangelho e da obra soberana do Espírito de Deus em nossos corações.</p>
+        <p>Uma preocupação frequente entre novos crentes é: "se eu pecar, perco a salvação?". A Bíblia ensina que o pecado, na vida do crente, é um acidente, e não um hábito controlador (1 João 3.9; Romanos 6). Quando tropeçamos, temos um recurso: Jesus Cristo, nosso advogado diante do Pai (1 João 2.1), e a promessa de que, se confessarmos os nossos pecados, Ele é fiel e justo para nos perdoar (1 João 1.9).</p>
+        <p>A mais bela garantia dessa segurança está nas palavras do próprio Senhor Jesus: "Eu lhes dou a vida eterna, e jamais perecerão, e ninguém as arrebatará da minha mão" (João 10.28). Este é o ensino da Palavra de Deus da perseverança dos santos: não porque o cristão nunca tropece ou nunca duvide, mas porque quem verdadeiramente pertence a Cristo é guardado por Ele até o fim. Esta também é uma maravilhosa verdade acompanhada desta promessa: "Estou plenamente certo de que aquele que começou boa obra em vós há de completá-la até ao Dia de Cristo Jesus." (Filipenses 1.6).</p>
+      `,
+      apply: [
+        "Quando sentir dúvidas sobre sua salvação, releia 1 João 5.11-13 e João 10.27-29, para ter sua fé fortalecida.",
+        "Confesse a Deus, ainda hoje, qualquer pecado que esteja pesando sobre sua consciência, e receba o perdão dEle.",
+        "Agradeça a Deus por Ele garantir sua salvação, e não deixá-la depender apenas do seu próprio esforço."
+      ],
+      weekly: [
+        { day: 1, ref: "1 Pedro 2.1-10", desc: "Somos propriedade exclusiva de Deus." },
+        { day: 2, ref: "Salmo 62.1-12", desc: "A nossa salvação e a nossa esperança vêm de Deus." },
+        { day: 3, ref: "Romanos 8.31-39", desc: "Nada pode nos separar do amor de Deus em Cristo." },
+        { day: 4, ref: "Romanos 5.1-11", desc: "Justificados pela fé, temos paz com Deus." },
+        { day: 5, ref: "1 João 5.10-13", desc: "Quem crê em Cristo tem a vida eterna." },
+        { day: 6, ref: "João 6.35-40", desc: "Quem vai a Cristo, de modo nenhum será lançado fora." },
+        { day: 7, ref: "João 10.27-29", desc: "Nenhuma das ovelhas de Cristo se perderá." }
+      ],
+      memorizeRef: "João 10.28",
+      memorizeText: "\"Eu lhes dou a vida eterna, e jamais perecerão, e ninguém as arrebatará da minha mão.\""
+    },
+    {
+      id: 6,
+      module: "Módulo 6",
+      title: "A Nova Vida em Cristo",
+      desc: "As bênçãos de quem nasce de novo",
+      verseRef: "2 Coríntios 5.17",
+      verseText: "\"Se alguém está em Cristo, é nova criatura; as coisas antigas já passaram; eis que se fizeram novas.\"",
+      personal: [
+        "Que mudanças concretas você já percebeu em sua vida desde que começou a caminhar com Cristo?",
+        "Das quatro bênçãas apresentadas — nova criação, novo relacionamento, nova liberdade, novo Companheiro —, qual toca mais profundamente a sua realidade atual?"
+      ],
+      group: [
+        "Por que é importante entender a vida cristã como relacionamento, e não apenas como religião?",
+        "Como a presença do Espírito Santo em nós muda a forma como vivemos o dia a dia?"
+      ],
+      body: `
+        <p>Tornar-se discípulo de Jesus não é simplesmente adotar uma nova religião ou um novo código de conduta; é entrar em um relacionamento pessoal e transformador com Deus. Este estudo apresenta, em síntese, algumas das bênçãos que acompanham quem nasce de novo em Cristo.</p>
+        <p>A primeira delas é uma nova identidade. Colossenses 2.13 mostra que, ao recebermos a Cristo, nossos pecados são totalmente perdoados, e 2 Coríntios 5.17 descreve essa mudança como um recomeço radical: somos uma nova criação. Jesus chamou essa experiência de "nascer de novo" (João 3.3) — uma nova vida, de origem espiritual, e não apenas uma reforma da vida antiga. A teologia cristã chama isso de regeneração: não uma pessoa se esforçando para melhorar aos poucos, mas Deus, por sua graça, dando um coração novo a quem estava espiritualmente morto (Efésios 2.4-5) — a raiz muda antes de o fruto aparecer.</p>
+        <p>A segunda bênção é um novo relacionamento com Deus. Justificados pela fé, temos paz com Deus (Romanos 5.1) e somos adotados como filhos (João 1.12), passando a integrar a própria família de Deus (Efésios 2.19). Ser herdeiro de Deus (Gálatas 4.7) é um privilégio inestimável, que nos garante, segundo 1 Coríntios 2.9, bênçãos que "olhos não viram, nem ouvidos ouviram".</p>
+        <p>A terceira bênção é uma nova liberdade. Antes, o pecado escravizava e amarrava (João 8.34); agora, fomos libertados dessa escravidão e nos tornamos servos de Deus (Romanos 6.22). Como disse o próprio Jesus, "se o Filho vos libertar, verdadeiramente sereis livres" (João 8.36).</p>
+        <p>E há ainda uma quarta bênção, talvez a mais surpreendente: um novo Companheiro. O Espírito Santo, prometido em Ezequiel 36.27, vem habitar em cada crente (1 Coríntios 6.19), tornando nosso corpo literalmente santuário de Deus.</p>
+        <p>Perdão, nova identidade, adoção, liberdade e a presença permanente do Espírito — eis o retrato da vida que Deus reserva para todo aquele que crê.</p>
+      `,
+      apply: [
+        "Faça uma lista pessoal das mudanças que Deus já operou em sua vida, e agradeça-O por cada uma delas.",
+        "Reaja maravilhado, mas com humildade se alguém comentar que percebeu mudanças em você — dê a Deus toda honra e glória por Sua obra em sua vida.",
+        "Ore pedindo a Deus que continue o processo de transformação que Ele começou em você."
+      ],
+      weekly: [
+        { day: 1, ref: "Mateus 16.24-26", desc: "A nova vida de quem decide seguir a Cristo." },
+        { day: 2, ref: "Romanos 6.1-14", desc: "Andar em novidade de vida." },
+        { day: 3, ref: "Gálatas 5.16-26", desc: "A nova vida em contraste com a antiga natureza." },
+        { day: 4, ref: "1 João 2.1-6", desc: "Viver segundo o exemplo de Cristo." },
+        { day: 5, ref: "Efésios 4.17-24", desc: "Despir o velho homem e revestir o novo." },
+        { day: 6, ref: "Colossenses 1.13,14", desc: "Transportados para o Reino do Filho amado." },
+        { day: 7, ref: "1 Coríntios 10.31", desc: "O propósito maior da nova vida: glorificar a Deus." }
+      ],
+      memorizeRef: "1 Coríntios 6.19",
+      memorizeText: "\"O vosso corpo é santuário do Espírito Santo, que está em vós.\""
+    },
+    {
+      id: 7,
+      module: "Módulo 7",
+      title: "O Compromisso com Deus",
+      desc: "Jesus como Salvador e Senhor da vida",
+      verseRef: "Lucas 9.23",
+      verseText: "\"Se alguém quer vir após mim, negue-se a si mesmo, tome cada dia a sua cruz e siga-me.\"",
+      personal: [
+        "Existe alguma área da sua vida em que você ainda resiste à submissão e obediência ao Senhor Jesus?",
+        "Como você tem experimentado, na prática, a diferença entre obediência por obrigação e obediência por amor?"
+      ],
+      group: [
+        "Por que a Bíblia trata a obediência como sinal de amor genuíno a Deus, e não apenas como regra a cumprir?",
+        "De que forma as boas obras são consequência, e não causa, da salvação?"
+      ],
+      body: `
+        <p>Um dos aspectos da nova vida em Cristo que muitas vezes é deixado de lado é o compromisso. Em Lucas 18, um jovem rico se aproxima de Jesus dizendo que deseja a vida eterna, mas, ao perceber que isso exigiria colocar a Cristo acima de suas posses, vai embora triste. O evangelho verdadeiro não é apenas um convite gratuito para o céu depois da morte; é também um chamado presente para uma vida totalmente entregue ao senhorio de Cristo.</p>
+        <p>Jesus é, ao mesmo tempo, Salvador e Senhor. Receber apenas o perdão dEle, sem submeter a vida ao seu governo, é uma compreensão incompleta do Evangelho. 2 Coríntios 5.15 descreve essa mudança de rumo: deixamos de viver para nós mesmos e passamos a viver para Aquele que morreu e ressuscitou por nós.</p>
+        <p>Como vivemos para agradar a Cristo? Colossenses 1.10-11 aponta três direções: produzir frutos de boas obras, crescer no conhecimento de Deus e fortalecer-nos espiritualmente. E há um teste decisivo da autenticidade desse compromisso: a obediência. Jesus foi enfático em Mateus 7.21-23 — não basta chamá-lo de "Senhor"; é necessário fazer a vontade do Pai. Já o profeta Samuel havia declarado que obedecer é melhor do que oferecer sacrifícios (1 Samuel 15.22), e Jesus disse que quem o ama guarda os seus mandamentos (João 14.15,21).</p>
+        <p>Esse compromisso também envolve um chamado à santidade — não no sentido de perfeição sem falhas nesta vida, mas no sentido bíblico de ser "separado para Deus", um processo contínuo de deixar para trás antigos padrões de vida e adotar novos valores (1 Pedro 1.14-16). Esse processo é chamado, nas Escrituras, de santificação, e é a própria vontade de Deus para cada um de seus filhos (1 Tessalonicenses 4.3).</p>
+        <p>As boas obras, nesse processo, não são o meio pelo qual buscamos a salvação, mas a consequência natural de um coração transformado. Efésios 2.10 diz que Deus já preparou de antemão boas obras para que andássemos nelas. E o propósito final dessa vida de obediência e boas obras não é impressionar ninguém, mas para que Deus seja glorificado por meio do testemunho de cada crente em Jesus (Mateus 5.16).</p>
+      `,
+      apply: [
+        "Identifique uma área concreta da sua vida em que precisa submeter-se mais ao senhorio de Cristo, e ore a respeito.",
+        "Busque boas oportunidades nesta semana de testemunhar o evangelho ajudando outras pessoas de alguma forma, como expressão de gratidão a Deus.",
+        "Ore também e renove seu compromisso de seguir a Jesus até o fim, independentemente das circunstâncias."
+      ],
+      weekly: [
+        { day: 1, ref: "Efésios 4.25–5.5", desc: "Como viver em compromisso prático com Deus." },
+        { day: 2, ref: "Josué 1.5-9", desc: "Obediência corajosa, sem temor." },
+        { day: 3, ref: "Filipenses 4.12,13", desc: "A força que vem de Cristo em toda circunstância." },
+        { day: 4, ref: "Efésios 6.10-20", desc: "O compromisso na batalha espiritual." },
+        { day: 5, ref: "Hebreus 12.1-3", desc: "Correndo com perseverança a carreira da fé." },
+        { day: 6, ref: "Romanos 14.8,9", desc: "Vivemos e morremos para o Senhor." },
+        { day: 7, ref: "1 Pedro 2.9-12", desc: "Somos povo de Deus, chamados para anunciá-lO." }
+      ],
+      memorizeRef: "João 15.14",
+      memorizeText: "\"Vós sois meus amigos, se fazeis o que eu vos mando.\""
+    },
+    {
+      id: 8,
+      module: "Módulo 8",
+      title: "Vencendo Obstáculos: Provações e Tentações",
+      desc: "Como enfrentar dificuldades e tentações com fé",
+      verseRef: "1 Coríntios 10.13",
+      verseText: "\"Deus é fiel, o qual não deixará que sejais tentados além do que podeis suportar, mas, com a tentação, dará também o meio de saída.\"",
+      personal: [
+        "Qual tem sido a maior dificuldade ou tentação que você enfrenta atualmente em sua caminhada com Deus?",
+        "Como a promessa de que Deus proverá \"um meio de saída\" (1 Coríntios 10.13) muda sua forma de encarar as tentações?"
+      ],
+      group: [
+        "Qual é a diferença prática entre provação e tentação, e por que essa distinção importa?",
+        "De que forma a experiência de Jesus, que também foi tentado, o torna um Sumo Sacerdote compassivo (Hebreus 4.15)?"
+      ],
+      body: `
+        <p>É comum que novos crentes iniciem sua caminhada com grande entusiasmo, mas não é incomum que muitos desanimem diante das primeiras dificuldades. Este estudo trata de um aspecto essencial, porém muitas vezes negligenciado, da caminhada cristã: a realidade das provações e das tentações que todos os crentes enfrentam, e os recursos que Deus dá para a vitória.</p>
+        <p>Em meio às dificuldades, a Bíblia oferece um firme fundamento de segurança. O Salmo 46.1 chama Deus de "refúgio e fortaleza, socorro bem presente na angústia"; Isaías 41.10 promete que Ele fortalece, ajuda e sustenta com sua destra fiel. Jesus prometeu estar com seus discípulos todos os dias (Mateus 28.20) e advertiu que, neste mundo, teríamos aflições — mas nos desafiou a ter bom ânimo, porque Ele venceu o mundo (João 16.33).</p>
+        <p>É útil distinguir provação de tentação. Ambas as palavras, no grego original, compartilham a mesma raiz, mas têm finalidades opostas: a provação vem de Deus e serve para nos aperfeiçoar (Tiago 1.2-4); a tentação vem da nossa própria natureza pecaminosa, do mundo ou do inimigo, e busca nos conduzir ao pecado (1 João 2.15; Gálatas 5.17; 1 Pedro 5.8). Diante de ambas, o crente pode crescer, saindo melhor do que entrou.</p>
+        <p>Hebreus 4.15-16 traz um consolo precioso: Jesus não é indiferente às nossas fraquezas, pois Ele mesmo foi tentado em tudo, à nossa semelhança, mas sem pecado. Por isso, somos convidados a nos achegar, com confiança, ao trono da graça, para recebermos socorro no momento oportuno. E há uma promessa dupla em 1 Coríntios 10.13: Deus não permitirá tentação além das nossas forças, e sempre proverá um meio de escape.</p>
+        <p>Que recursos práticos temos contra a tentação? Sujeitar-se a Deus e resistir ao diabo (Tiago 4.7); vigiar e orar (Mateus 26.41); e guardar a Palavra de Deus no coração (Salmo 119.11). Nenhum crente vence sozinho — mas ninguém que se apoia em Cristo permanece derrotado.</p>
+      `,
+      apply: [
+        "Identifique áreas de sua vida em que você tem sido tentado e ore a Deus, rogue o seu socorro. Também medite na Palavra de Deus, pois ela é a verdade poderosa para santificar a vida do crente (João 17.17).",
+        "Evite situações e companhias que sabidamente o expõem a tentações que você já reconhece como perigosas.",
+        "Quando enfrentar dificuldades esta semana, ore lembrando que Deus é seu refúgio e fortaleza (Salmo 46.1)."
+      ],
+      weekly: [
+        { day: 1, ref: "Salmo 46", desc: "Deus é o nosso refúgio e fortaleza." },
+        { day: 2, ref: "Isaías 41.8-13", desc: "Deus está conosco para nos ajudar." },
+        { day: 3, ref: "Mateus 4.1-11", desc: "O próprio Senhor Jesus foi tentado no deserto." },
+        { day: 4, ref: "Romanos 5.1-5", desc: "A esperança que nasce da tribulação." },
+        { day: 5, ref: "Romanos 1.16,17", desc: "O poder do Evangelho em toda circunstância." },
+        { day: 6, ref: "Efésios 6.10-18", desc: "A armadura de Deus para o combate espiritual." },
+        { day: 7, ref: "Filipenses 1.27-30", desc: "O privilégio de sofrer por causa de Cristo." }
+      ],
+      memorizeRef: "Salmo 119.11",
+      memorizeText: "\"Guardo no coração as tuas palavras, para não pecar contra ti.\""
+    },
+    {
+      id: 9,
+      module: "Módulo 9",
+      title: "O Alimento Espiritual: Conhecendo a Bíblia",
+      desc: "O hábito diário de estudar as Escrituras",
+      verseRef: "2 Timóteo 3.16,17",
+      verseText: "\"Toda a Escritura é inspirada por Deus e proveitosa para ensinar... a fim de que o homem de Deus seja perfeito.\"",
+      personal: [
+        "Como está, hoje, o seu hábito de leitura bíblica pessoal? O que poderia melhorar?",
+        "Você já consegue perceber como a Palavra de Deus confronta e age em suas atitudes e decisões?"
+      ],
+      group: [
+        "Por que a Bíblia é chamada de \"alimento espiritual\", e o que acontece quando negligenciamos esse alimento?",
+        "O que significa, na prática, ser \"praticante da palavra, e não somente ouvinte\" (Tiago 1.22)?"
+      ],
+      body: `
+        <p>Assim como o corpo precisa de alimento para se manter saudável, a alma precisa se alimentar da Palavra de Deus para crescer espiritualmente. Para muitos, a Bíblia ainda parece um livro distante ou de difícil compreensão; mas esse distanciamento pode ser vencido por meio de um hábito simples e constante: o estudo pessoal e diário das Escrituras.</p>
+        <p>2 Timóteo 3.16-17 ensina que toda a Escritura é inspirada por Deus e útil para ensino, repreensão, correção e educação na justiça, com o objetivo de nos tornar plenamente capacitados para toda boa obra. Quando os saduceus questionaram Jesus sobre a ressurreição, Ele respondeu que erravam justamente por não conhecerem as Escrituras nem o poder de Deus (Mateus 22.29) — um lembrete de que o desconhecimento da Bíblia sempre abre espaço para o erro doutrinário.</p>
+        <p>A Palavra de Deus é descrita como "viva e eficaz, e mais cortante do que qualquer espada de dois gumes" (Hebreus 4.12), capaz de discernir os pensamentos e propósitos mais profundos do coração. Não é, portanto, um livro qualquer: é o próprio Deus falando conosco através dela — assim como, pela oração, nós falamos com Ele.</p>
+        <p>O Salmo 119, o capítulo mais longo da Bíblia, é dedicado inteiramente ao valor da Palavra de Deus. Ali aprendemos que guardá-la no coração nos ajuda a lutar contra as tentações e pecados (v. 11), que ela vivifica o abatido (v. 50), que fortalece (v. 28), e que é "lâmpada para os pés" e "luz para o caminho" (v. 105). Mas ler não é suficiente: Tiago 1.22 nos desafia a sermos "praticantes da palavra, e não somente ouvintes".</p>
+        <p>Josué 1.8 resume bem o caminho da prosperidade espiritual: falar e meditar constantemente na Palavra, e obedecê-la. Um bom hábito de leitura pode incluir separar um tempo diário, orar antes de ler pedindo entendimento, perguntar-se "o que este texto me ensina?" e "o que devo fazer diante disso?", e encerrar agradecendo a Deus pela lição aprendida.</p>
+      `,
+      apply: [
+        "Separe pelo menos 15 a 30 minutos diários para a leitura bíblica, de preferência sempre no mesmo horário.",
+        "Ore antes de ler, pedindo a Deus entendimento, e ore depois, agradecendo pela lição aprendida.",
+        "Anote em um caderno as dúvidas que surgirem durante a leitura, para conversar com seu pastor ou discipulador."
+      ],
+      weekly: [
+        { day: 1, ref: "Salmo 19", desc: "A lei do Senhor é perfeita e restaura a alma." },
+        { day: 2, ref: "Deuteronômio 6.4-9", desc: "Guardar a Palavra de Deus no coração." },
+        { day: 3, ref: "2 Pedro 1.19-21", desc: "A Escritura foi inspirada pelo Espírito Santo." },
+        { day: 4, ref: "Isaías 55.6-11", desc: "A Palavra de Deus nunca retorna vazia." },
+        { day: 5, ref: "1 Pedro 1.22-25", desc: "A palavra do Evangelho permanece para sempre." },
+        { day: 6, ref: "João 5.37-39", desc: "As Escrituras testificam a respeito de Jesus." },
+        { day: 7, ref: "2 Pedro 3.14-18", desc: "Crescer na graça e no conhecimento do Senhor." }
+      ],
+      memorizeRef: "Salmo 119.105",
+      memorizeText: "\"Lâmpada para os meus pés é a tua palavra e luz para os meus caminhos.\""
+    },
+    {
+      id: 10,
+      module: "Módulo 10",
+      title: "Falando com Deus: A Oração",
+      desc: "Comunicação constante com o Pai",
+      verseRef: "Filipenses 4.6,7",
+      verseText: "\"Em nada andeis ansiosos, mas em tudo, pela oração e súplica, com ações de graças, sejam conhecidas, diante de Deus, as vossas petições.\"",
+      personal: [
+        "Como você descreveria, hoje, a qualidade e a regularidade da sua vida de oração?",
+        "Você já passou por uma experiência em que Deus respondeu de forma diferente do que você pediu, mas depois entendeu que era melhor assim?"
+      ],
+      group: [
+        "Por que a oração e a leitura da Palavra são consideradas inseparáveis na vida cristã?",
+        "O que podemos aprender com o exemplo de Jesus no Getsêmani sobre submissão da nossa vontade à de Deus?"
+      ],
+      body: `
+        <p>Toda amizade verdadeira depende de comunicação. Sem diálogo, mesmo os relacionamentos mais próximos se enfraquecem. Com Deus não é diferente: Ele fala conosco por meio da Bíblia, e nós falamos com Ele por meio da oração. Por isso, Palavra e Oração caminham sempre juntas na vida cristã saudável.</p>
+        <p>A oração cristã tem uma estrutura trinitária: oramos ao Pai (Mateus 6.9), em nome do Filho (João 14.13) e com a ajuda do Espírito Santo, que intercede por nós quando nem sabemos como orar (Romanos 8.26). Não é necessário seguir fórmulas rígidas ou linguagem rebuscada — Deus está mais interessado na sinceridade do coração do que na eloquência das palavras.</p>
+        <p>Há vários motivos legítimos para orar: súplica ou petição (Salmo 61.1), confissão de pecado (Salmo 51.1-4), ação de graças (Colossenses 4.2), intercessão pelos outros (Tiago 5.16) e louvor (1 Crônicas 29.10). Efésios 6.18 nos convida a orar "em todo tempo", por "todos os santos" — uma vida de oração constante, e não apenas momentos isolados.</p>
+        <p>É importante compreender que Deus nem sempre responde da forma que esperamos, mas sempre responde segundo sua vontade soberana, que é melhor para nós (Romanos 12.2). O próprio Jesus, no Getsêmani, orou submetendo sua vontade à do Pai (Lucas 22.42) — um modelo para nós em momentos de dificuldade. O apóstolo Paulo pediu três vezes que um "espinho na carne" fosse removido, mas recebeu como resposta que a graça de Deus lhe seria suficiente (2 Coríntios 12.7-10) — um lembrete de que até as orações não respondidas como esperamos fazem parte do cuidado de Deus.</p>
+        <p>Fé e submissão à vontade de Deus são, portanto, elementos essenciais de uma oração eficaz (Mateus 21.22; 1 João 5.14-15). E há uma promessa maravilhosa para quem ora com sinceridade: "Bendito seja Deus, que não me rejeita a oração, nem aparta de mim a sua graça" (Salmo 66.20).</p>
+      `,
+      apply: [
+        "Estabeleça um horário fixo, ainda que curto, para orar todos os dias nesta semana.",
+        "Use os cinco motivos de oração apresentados neste estudo — súplica, confissão, gratidão, intercessão e louvor — como roteiro para orar hoje mesmo.",
+        "Se você nunca fez isso antes, ore hoje entregando sua vida a Cristo. Ore com suas próprias palavras."
+      ],
+      weekly: [
+        { day: 1, ref: "2 Crônicas 7.13-15", desc: "Deus promete ouvir as orações de seu povo." },
+        { day: 2, ref: "Mateus 6.9-13", desc: "O modelo de oração ensinado por Jesus." },
+        { day: 3, ref: "Mateus 6.5-8", desc: "A maneira correta de orar." },
+        { day: 4, ref: "Mateus 7.7-12", desc: "Jesus nos incentiva a pedir, buscar e bater." },
+        { day: 5, ref: "João 14.13-15", desc: "Orar buscando a glória de Deus." },
+        { day: 6, ref: "Atos 4.23-31", desc: "Um exemplo de oração da igreja primitiva." },
+        { day: 7, ref: "Efésios 6.18", desc: "Perseverar em oração por todos os santos." }
+      ],
+      memorizeRef: "João 14.13",
+      memorizeText: "\"Tudo quanto pedirdes em meu nome, isso farei, a fim de que o Pai seja glorificado no Filho.\""
+    },
+    {
+      id: 11,
+      module: "Módulo 11",
+      title: "O Espírito Santo Vivendo em Nós",
+      desc: "Quem é e o que faz o Espírito Santo",
+      verseRef: "João 14.16,17",
+      verseText: "\"Eu rogarei ao Pai, e ele vos dará outro Consolador, para que esteja para sempre convosco... Vós o conheceis, porque ele habita convosco e estará em vós.\"",
+      personal: [
+        "De que forma você tem percebido a presença e a ação do Espírito Santo em sua vida cotidiana?",
+        "Existe algum fruto espiritual (Gálatas 5.22-23) que você sente que precisa amadurecer mais em sua vida?"
+      ],
+      group: [
+        "Por que é importante afirmar que o Espírito Santo é uma Pessoa, e não apenas uma força ou energia impessoal?",
+        "Como podemos, na prática, ser mais sensíveis e obedientes à direção do Espírito Santo em nosso dia a dia?"
+      ],
+      body: `
+        <p>Poucos temas geram tanta confusão na vida da igreja quanto a pessoa e a obra do Espírito Santo. Este estudo busca apresentar, de forma equilibrada e fundamentada nas Escrituras, quem é o Espírito Santo e o que Ele realiza em nós e por meio de nós.</p>
+        <p>Antes de tudo, é preciso afirmar: o Espírito Santo não é uma força impessoal, uma energia ou uma simples influência. Ele é uma Pessoa — a terceira pessoa da Trindade — plenamente Deus, junto com o Pai e o Filho. Ele tem intelecto, conhecendo profundamente as coisas de Deus (1 Coríntios 2.11); tem emoções, podendo ser entristecido (Efésios 4.30); e tem vontade própria, escolhendo e distribuindo dons conforme deseja (1 Coríntios 12.11). Quando Ananias mentiu sobre uma oferta, Pedro disse que ele havia mentido ao Espírito Santo (Atos 5.3) — o que só faz sentido se o Espírito for, de fato, uma Pessoa divina.</p>
+        <p>Por que Ele veio? Jesus prometeu enviar o Espírito depois de sua ressurreição e ascensão (João 14.16-17). O Espírito convence o mundo do pecado, da justiça e do juízo (João 16.8), opera o novo nascimento (João 3.5) e realiza a regeneração do coração humano (Tito 3.5). No momento em que alguém crê, o Espírito Santo o sela como propriedade de Deus (Efésios 1.13) — assim como um selo antigo identificava o dono de um objeto e garantia que ele não seria violado.</p>
+        <p>A partir daí, o Espírito habita permanentemente no crente (1 Coríntios 3.16), ensina e faz lembrar as palavras de Jesus (João 14.26), guia à verdade (João 16.13), intercede por nós em nossas fraquezas (Romanos 8.26) e concede dons espirituais para o serviço na igreja (1 Coríntios 12.4,11). Romanos 8.9 é enfático: ninguém pode ser verdadeiramente cristão sem ter o Espírito de Cristo habitando em si.</p>
+        <p>A finalidade principal da presença do Espírito em nós é glorificar a Cristo (João 16.14), capacitando-nos a dar frutos espirituais (João 15.8) e a sermos testemunhas eficazes (Atos 1.8). Por isso, Efésios 5.18 nos convida a sermos "cheios do Espírito" — vivendo, dia após dia, sob sua direção e controle, em obediência humilde à Palavra de Deus.</p>
+      `,
+      apply: [
+        "Ore pedindo a Deus que você seja cada vez mais cheio do Espírito Santo, em obediência à sua Palavra.",
+        "Observe, ao longo da semana, situações em que você sentiu o Espírito Santo convencendo-o de algum pecado ou orientando uma decisão.",
+        "Agradeça a Deus pelo dom do Espírito Santo, que sela, ensina, intercede e capacita cada crente."
+      ],
+      weekly: [
+        { day: 1, ref: "Ezequiel 36.26,27", desc: "A promessa de um novo coração e um novo espírito." },
+        { day: 2, ref: "João 14.16-26", desc: "A promessa do Consolador." },
+        { day: 3, ref: "João 16.7-15", desc: "A obra do Espírito Santo no crente." },
+        { day: 4, ref: "Romanos 8.26,27", desc: "O Espírito intercede por nós." },
+        { day: 5, ref: "Gálatas 5.16-25", desc: "Andar segundo o Espírito, e não segundo a carne." },
+        { day: 6, ref: "1 Coríntios 12.1-11", desc: "Os dons distribuídos pelo Espírito." },
+        { day: 7, ref: "Atos 1.4-8", desc: "O Espírito nos capacita a testemunhar." }
+      ],
+      memorizeRef: "Romanos 8.16",
+      memorizeText: "\"O mesmo Espírito testifica com o nosso espírito que somos filhos de Deus.\""
+    },
+    {
+      id: 12,
+      module: "Módulo 12",
+      title: "A Igreja: O Corpo de Cristo",
+      desc: "Vida em comunidade e missão da igreja",
+      verseRef: "1 Coríntios 12.27",
+      verseText: "\"Ora, vós sois corpo de Cristo, e seus membros em particular.\"",
+      personal: [
+        "Como você avalia o seu envolvimento atual com uma igreja local — em adoração, comunhão e serviço?",
+        "Que dom ou habilidade você percebe que Deus lhe deu para servir ao corpo de Cristo?"
+      ],
+      group: [
+        "Por que a Bíblia insiste tanto na vida em comunidade, e não apenas numa fé individual e isolada?",
+        "De que forma o Batismo e a Ceia do Senhor fortalecem a identidade e a unidade da igreja?"
+      ],
+      body: `
+        <p>Ninguém foi chamado para viver a fé cristã isoladamente. Desde o início, o plano de Deus incluiu reunir seu povo em comunidade — a Igreja, descrita nas Escrituras com imagens ricas: povo de Deus, família da fé e, especialmente, o Corpo de Cristo (1 Coríntios 12.27), do qual Ele mesmo é a cabeça.</p>
+        <p>A metáfora do corpo é reveladora. Assim como um corpo humano tem muitos membros com funções diferentes, mas trabalhando em unidade, a igreja reúne pessoas com dons diversos, todos necessários e complementares (1 Coríntios 12.12-26). Ninguém é dispensável, e ninguém deve se sentir superior aos demais. 1 Pedro 4.10 resume bem essa vocação: "servi uns aos outros, cada um conforme o dom que recebeu".</p>
+        <p>A igreja primitiva, logo após o Pentecostes, oferece um retrato inspirador de vida em comunidade: eles perseveravam na doutrina dos apóstolos, mantinham comunhão uns com os outros, partiam o pão e oravam (Atos 2.42). Esses quatro elementos — ensino, comunhão, sacramentos e oração — continuam sendo os pilares de uma igreja saudável hoje.</p>
+        <p>Dois atos, instituídos pelo próprio Jesus, marcam visivelmente a vida da igreja: o Batismo, sinal público de que alguém pertence a Cristo e à sua comunidade (Atos 2.38), e a Ceia do Senhor, celebrada pela primeira vez na última noite de Jesus antes da cruz (Mateus 26.26-30), que relembra o sacrifício de Cristo (1 Coríntios 11.24-25) e anuncia sua morte até que Ele volte (1 Coríntios 11.26). Como cristãos, reconhecemos os sacramentos como meios de graça e um chamado à obediência e à gratidão.</p>
+        <p>Por fim, a igreja existe com uma missão clara, dada pelo próprio Jesus: fazer discípulos de todas as nações, batizando-os e ensinando-os a guardar tudo o que Ele ordenou (Mateus 28.18-20). Envolver-se com a igreja local — participar dos cultos, servir com os próprios dons, contribuir com os recursos e cultivar relacionamentos de comunhão — não é uma opção secundária na vida cristã, mas parte essencial de andar como discípulo de Jesus.</p>
+      `,
+      apply: [
+        "Se ainda não é membro atuante de uma igreja local, procure um pastor ou líder para dar esse passo.",
+        "Identifique uma forma prática de servir na sua igreja nas próximas semanas, usando os dons que Deus lhe deu.",
+        "Ore por sua igreja local, pelos seus pastores e líderes, e pela unidade do corpo de Cristo."
+      ],
+      weekly: [
+        { day: 1, ref: "Atos 2.42-47", desc: "O exemplo de vida em comunidade da igreja primitiva." },
+        { day: 2, ref: "1 Coríntios 12.12-31", desc: "A igreja como corpo de Cristo, com muitos membros." },
+        { day: 3, ref: "Efésios 4.7-16", desc: "Os dons servem para o crescimento da igreja." },
+        { day: 4, ref: "Atos 4.32-37", desc: "A unidade e a generosidade da igreja primitiva." },
+        { day: 5, ref: "Atos 9.31", desc: "A igreja edificada, andando no temor do Senhor." },
+        { day: 6, ref: "2 Coríntios 8.1-7", desc: "O exemplo de generosidade das igrejas da Macedônia." },
+        { day: 7, ref: "Mateus 5.13-16", desc: "O chamado da igreja a ser sal e luz no mundo." }
+      ],
+      memorizeRef: "Atos 2.42",
+      memorizeText: "\"Perseveravam eles na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações.\""
+    },
+    {
+      id: 13,
+      module: "Módulo 13",
+      title: "Mordomia Cristã: Dízimos e Ofertas",
+      desc: "Administrando com fidelidade o que Deus confiou",
+      verseRef: "Malaquias 3.10",
+      verseText: "\"Trazei todos os dízimos à casa do tesouro... e depois fazei prova de mim, diz o SENHOR dos Exércitos, se eu não vos abrir as janelas do céu.\"",
+      personal: [
+        "Como você tem exercido, na prática, a mordomia daquilo que Deus lhe confiou — tempo, dons e recursos financeiros?",
+        "Existe algum receio ou resistência pessoal quando o assunto é dízimos e ofertas? De onde vem esse sentimento?"
+      ],
+      group: [
+        "Como equilibrar o alerta bíblico contra abusos financeiros na igreja com o ensino legítimo sobre generosidade?",
+        "Por que 2 Coríntios 9.7 enfatiza que Deus ama \"a quem dá com alegria\", e não apenas quem dá pelo valor?"
+      ],
+      body: `
+        <p>A mordomia cristã trata de um princípio simples, porém profundo: tudo o que temos pertence a Deus, e nós somos apenas administradores daquilo que Ele nos confiou. Falar sobre dízimos e ofertas, portanto, não é um assunto meramente financeiro, mas parte da adoração e da obediência a Deus.</p>
+        <p>É importante reconhecer, com honestidade, que esse tema já foi usado de forma abusiva por alguns, que exploram a fé das pessoas em benefício próprio. As Escrituras alertam sobre "pastores que a si mesmos se apascentam" (Judas 1.12) e sobre quem "negocia com a Palavra de Deus" (2 Coríntios 2.17). Reconhecer esses abusos, contudo, não anula o ensino bíblico legítimo sobre generosidade; pelo contrário, torna ainda mais necessário compreendê-lo corretamente.</p>
+        <p>Em Malaquias 3.8-10, Deus confronta seu povo por reter os dízimos, chamando isso de "roubar a Deus", e convida à uma prova concreta de fidelidade: trazer os dízimos à casa do tesouro, com a promessa de bênçãos transbordantes para quem o faz. É importante entender o contexto: essa promessa foi dada a Israel, sob a antiga aliança, onde o dízimo sustentava também os sacerdotes e o culto no templo. Ela não é um contrato comercial automático ("dou e Deus me devolve em bênçãos e mais dinheiro"), mas uma promessa de que Deus cuida de quem confia nEle e o honra com o que tem. O dízimo — historicamente entendido como a décima parte da renda — continua, na prática da igreja hoje, sustentando seu trabalho: manutenção, pastores e obreiros (1 Timóteo 5.18; 1 Coríntios 9.9-11), e a obra de evangelização.</p>
+        <p>O Novo Testamento acrescenta um princípio ainda mais amplo, que vai além do dízimo: a generosidade voluntária e alegre. 2 Coríntios 9.7 ensina que cada um deve contribuir conforme decidiu em seu coração, "não com tristeza, nem por obrigação, porque Deus ama a quem dá com alegria". A igreja de Tessalônica é lembrada por sua fé operosa, seu amor abnegado e sua esperança firme (1 Tessalonicenses 1.3) — um retrato de generosidade que nasce da gratidão, e não da pressão.</p>
+        <p>Mais do que uma obrigação legal, contribuir para a obra de Deus é um privilégio: participar da manutenção da casa do Senhor, do sustento de quem se dedica ao ministério em tempo integral, e da expansão do Evangelho. Não porque Deus precise de nada de nós, mas porque, ao dar, expressamos nossa confiança nEle e nossa adoração sincera.</p>
+      `,
+      apply: [
+        "Avalie, diante de Deus em oração, como você tem administrado os recursos financeiros que Ele lhe confiou.",
+        "Se ainda não pratica a contribuição regular na sua igreja, dê esse passo de forma consciente e alegre.",
+        "Reflita sobre outras formas de mordomia além do dinheiro: seu tempo, seus talentos e suas habilidades também pertencem a Deus."
+      ],
+      weekly: [
+        { day: 1, ref: "Malaquias 3.7-12", desc: "O convite de Deus a provar sua fidelidade nos dízimos." },
+        { day: 2, ref: "2 Coríntios 9.6-15", desc: "Quem semeia com generosidade também colhe com fartura." },
+        { day: 3, ref: "1 Timóteo 5.17,18", desc: "O sustento digno para quem trabalha na Palavra." },
+        { day: 4, ref: "Provérbios 3.9,10", desc: "Honrar ao Senhor com os primeiros frutos." },
+        { day: 5, ref: "Lucas 21.1-4", desc: "A generosidade sacrificial da viúva pobre." },
+        { day: 6, ref: "1 Crônicas 29.9-14", desc: "Tudo o que temos vem da mão de Deus." },
+        { day: 7, ref: "Mateus 6.19-21", desc: "Onde está o seu tesouro, ali estará também o seu coração." }
+      ],
+      memorizeRef: "2 Coríntios 9.7",
+      memorizeText: "\"Cada um dê conforme propôs no coração... porque Deus ama a quem dá com alegria.\""
+    },
+    {
+      id: 14,
+      module: "Módulo 14",
+      title: "Você, uma Testemunha de Cristo",
+      desc: "O chamado de todo crente para evangelizar",
+      verseRef: "Atos 1.8",
+      verseText: "\"Recebereis poder, ao descer sobre vós o Espírito Santo, e sereis minhas testemunhas.\"",
+      personal: [
+        "Certamente, há pessoas em sua volta que necessitam ouvir o evangelho de Cristo. Quais barreiras o têm impedido de compartilhar estas boas novas de salvação?",
+        "O que mais o impede, hoje, de compartilhar sua fé com mais naturalidade e frequência?"
+      ],
+      group: [
+        "Por que testemunhar de Cristo é responsabilidade de todo crente, e não apenas de pastores ou missionários?",
+        "Como equilibrar a urgência de anunciar o Evangelho com a sabedoria e a sensibilidade necessárias em cada relacionamento?"
+      ],
+      body: `
+        <p>Alguém, em algum momento, assumiu o compromisso de compartilhar o Evangelho, e foi assim que a mensagem de Cristo chegou até você. Agora chega a sua vez: fazer discípulos não é tarefa reservada a um grupo especial de "super-crentes", mas privilégio e responsabilidade de todo aquele que segue a Jesus.</p>
+        <p>Quando algo bom acontece em nossa vida, a reação natural é compartilhar essa alegria com quem convive conosco. O mesmo vale para a fé: quem vive genuinamente o Evangelho, naturalmente deseja compartilhá-lo. Jesus, em sua última ordem aos discípulos, foi claro: "Ide, portanto, fazei discípulos de todas as nações, batizando-os... e ensinando-os a guardar todas as coisas que vos tenho ordenado" (Mateus 28.19-20).</p>
+        <p>Testemunhar não depende primeiramente de técnicas, mas de poder — o poder do Espírito Santo, prometido em Atos 1.8, que capacita cristãos comuns a serem testemunhas eficazes, começando por onde estão ("Jerusalém") e alcançando lugares cada vez mais distantes ("até aos confins da terra"). Romanos 10.14-15 lembra que ninguém pode crer naquilo que nunca ouviu, e ninguém pode ouvir sem que alguém pregue — daí a beleza de sermos "instrumentos" nas mãos de Deus para levar essa mensagem a outros.</p>
+        <p>Evangelizar envolve, muitas vezes, algum tipo de sacrifício e dedicação (1 Coríntios 9.16-17; 10.14-15) — seja o esforço de sair da própria zona de conforto, seja a paciência de investir tempo em relacionamentos. Ainda assim, é chamado de "dever" e, ao mesmo tempo, de privilégio glorioso: ser usado por Deus para que outra pessoa encontre vida eterna em Cristo.</p>
+        <p>Vale um alerta de Gálatas 1.6-9: assim como é essencial compartilhar o Evangelho, é igualmente essencial guardar-se de qualquer "evangelho" distorcido, que acrescente ou retire da mensagem central de graça em Cristo. Testemunhar de Jesus é, ao mesmo tempo, um ato de amor pelo próximo e de fidelidade à verdade que recebemos.</p>
+      `,
+      apply: [
+        "Faça uma lista de pessoas próximas que ainda não conhecem a Cristo, e comece a orar por elas nominalmente.",
+        "Pratique contar, em poucas frases, sua própria história de fé — de onde você veio e o que Cristo fez em sua vida.",
+        "Busque uma oportunidade concreta, esta semana, de falar de Jesus a alguém, com respeito e amor. Quem sabe lhe fazer um convite para visitar a sua igreja."
+      ],
+      weekly: [
+        { day: 1, ref: "Romanos 1.16,17", desc: "O Evangelho é o poder de Deus para a salvação." },
+        { day: 2, ref: "1 Coríntios 9.16,17", desc: "O dever de anunciar o Evangelho." },
+        { day: 3, ref: "1 Coríntios 9.19-23", desc: "Tornar-se tudo para todos, a fim de ganhar alguns." },
+        { day: 4, ref: "Romanos 10.14,15", desc: "Somos instrumentos que Deus usa para a salvação de outros." },
+        { day: 5, ref: "Mateus 28.18-20", desc: "A Grande Comissão." },
+        { day: 6, ref: "Marcos 1.35-39", desc: "Jesus prioriza a proclamação do Evangelho." },
+        { day: 7, ref: "Gálatas 1.6-9", desc: "O cuidado com falsificações do Evangelho." }
+      ],
+      memorizeRef: "Mateus 4.19",
+      memorizeText: "\"Vinde após mim, e eu vos farei pescadores de homens.\""
+    },
+    {
+      id: 15,
+      module: "Módulo 15",
+      title: "Nossa Identidade em Cristo",
+      desc: "Vivendo como povo de Deus em comunidade",
+      verseRef: "1 Pedro 2.9",
+      verseText: "\"Vós sois raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus.\"",
+      personal: [
+        "Como a sua identidade \"em Cristo\" (e não em conquistas, aparências ou fracassos) muda a forma como você se vê?",
+        "Depois destes 15 estudos, que decisões concretas você sente que precisa tomar diante de Deus?"
+      ],
+      group: [
+        "Quais princípios de identidade cristã apresentados neste estudo você reconhece também na sua própria igreja?",
+        "Como você pode, a partir de agora, ser preparado para que se torne também um discipulador?"
+      ],
+      body: `
+        <p>Chegamos ao encerramento deste percurso de estudos com uma pergunta que resume tudo o que aprendemos: agora que você conheceu a Cristo, o que significa viver, concretamente, como seu discípulo, dentro de uma comunidade cristã séria? A Bíblia descreve a identidade do povo de Deus com palavras maravilhosas: "raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus" (1 Pedro 2.9). Essa identidade não depende necessariamente de uma denominação — ela é dada por Deus a todo aquele que está em Cristo.</p>
+        <p>Ao longo da história, diferentes tradições cristãs procuraram viver essa identidade de formas distintas, cada uma com sua própria ênfase e organização. Mas, é útil, neste ponto final, observar um exemplo concreto de como uma tradição cristã histórica articula essa identidade coletiva — não como padrão exclusivo, mas como ilustração de princípios que atravessam diversas famílias da fé cristã evangélica.</p>
+        <p>Por exemplo, na Igreja Presbiteriana do Brasil (IPB), a identidade da comunidade costuma ser descrita a partir de alguns pilares: ser cristã histórica, reconhecendo-se parte da igreja de Cristo ao longo dos séculos — desde a Reforma Protestante do século 16, liderada por figuras como Martinho Lutero, João Calvino e João Knox. O propósito inicial não foi criar uma nova igreja, mas buscou reformar, segundo as Escrituras, a igreja que já existia; ser bíblica, afirmando as Escrituras como única regra de fé e prática, e tratando confissões históricas como a de Westminster como documentos úteis de ensino, sempre subordinados à autoridade da Bíblia, nunca acima dela; ser organizada de forma representativa, por meio de conselhos de líderes eleitos pela própria congregação; ser participativa, valorizando o testemunho de cada crente, e não apenas dos líderes; ser prática, buscando aplicar o ensino bíblico à vida cotidiana; e ser inclusiva, acolhendo a todos que se achegam a Cristo, sem distinção.</p>
+        <p>Esses mesmos princípios — raízes históricas na fé apostólica, submissão às Escrituras como autoridade final, vida organizada em comunidade, participação de todo o povo de Deus, aplicação prática da fé e acolhimento generoso — aparecem, com variações próprias, em muitas outras igrejas evangélicas sérias, bíblicas, ao redor do mundo, batistas, congregacionais, luteranas e tantas outras que também se firmam na graça de Deus revelada nas Escrituras. O que une essas famílias da fé não é uma estrutura organizacional específica, mas a confissão comum de que Jesus Cristo é Senhor, de que a salvação é inteiramente pela graça, mediante a fé, e de que as Escrituras são a Palavra definitiva de Deus.</p>
+        <p>Termina aqui este guia de estudos, mas não termina sua caminhada de discípulo. Você não é mais apenas alguém que recebeu ensino — é chamado, agora, a viver essa fé em comunidade, a continuar crescendo no conhecimento de Cristo, e a se tornar, também, um discipulador de outros. Que a identidade que você recebeu em Cristo — filho ou filha de Deus, membro do seu Corpo, testemunha de sua graça — molde cada área da sua vida, hoje e sempre.</p>
+      `,
+      apply: [
+        "Escreva, em forma de carta a Deus, um resumo do que você aprendeu e das decisões que deseja tomar a partir deste guia.",
+        "Converse com seu pastor ou discipulador sobre os próximos passos: batismo, participação na igreja local, ou quem sabe, o início do seu próprio ministério de discipulado.",
+        "Escolha, deliberadamente, alguém para começar a discipular, compartilhando com essa pessoa o que você aprendeu."
+      ],
+      weekly: [
+        { day: 1, ref: "Efésios 2.19-22", desc: "Somos concidadãos dos santos e da família de Deus." },
+        { day: 2, ref: "1 Pedro 2.4-10", desc: "Edificados como casa espiritual, sacerdócio santo." },
+        { day: 3, ref: "Atos 2.42-47", desc: "A vida da comunidade cristã primitiva." },
+        { day: 4, ref: "Filipenses 1.27-30", desc: "Viver de modo digno do Evangelho de Cristo." },
+        { day: 5, ref: "2 Timóteo 2.1,2", desc: "Confiar o que aprendemos a outros também capazes de ensinar." },
+        { day: 6, ref: "Apocalipse 7.9-12", desc: "A grande multidão de todas as nações, unida diante do trono." },
+        { day: 7, ref: "Judas 1.20-25", desc: "Edificar-se na fé e perseverar até o fim." }
+      ],
+      memorizeRef: "2 Timóteo 2.2",
+      memorizeText: "\"O que de mim ouviste... transmite-o a homens fiéis, que sejam idôneos para também ensinarem os outros.\""
+    }
+  ];
+
+
+  const TOTAL_LESSONS = LESSONS.length;
+
+  /* =====================================================
+     2. HELPERS DE LOCALSTORAGE
+  ===================================================== */
+  function lsGet(key, fallback){
+    try{
+      const v = localStorage.getItem(LS_PREFIX + key);
+      return v === null ? fallback : v;
+    }catch(e){ return fallback; }
+  }
+  function lsSet(key, value){
+    try{ localStorage.setItem(LS_PREFIX + key, value); }catch(e){}
+  }
+  function lsRemove(key){
+    try{ localStorage.removeItem(LS_PREFIX + key); }catch(e){}
+  }
+  function isDone(id){ return lsGet('done_' + id, '0') === '1'; }
+  function setDone(id, val){ lsSet('done_' + id, val ? '1':'0'); }
+  function getNotes(id){ return lsGet('notes_' + id, ''); }
+  function setNotes(id, text){ lsSet('notes_' + id, text); }
+
+  // --- Checklist de Aplicação Prática (por lição, um booleano por item) ---
+  function getApplyChecks(id, count){
+    const raw = lsGet('apply_' + id, '');
+    const arr = raw ? raw.split(',') : [];
+    const out = [];
+    for(let i = 0; i < count; i++) out.push(arr[i] === '1');
+    return out;
+  }
+  function toggleApplyCheck(id, idx, count){
+    const arr = getApplyChecks(id, count);
+    arr[idx] = !arr[idx];
+    lsSet('apply_' + id, arr.map(v => v ? '1' : '0').join(','));
+    return arr;
+  }
+
+  // --- Checklist de Leitura Semanal (por lição, um booleano por dia) ---
+  function getWeeklyChecks(id, count){
+    const raw = lsGet('weekly_' + id, '');
+    const arr = raw ? raw.split(',') : [];
+    const out = [];
+    for(let i = 0; i < count; i++) out.push(arr[i] === '1');
+    return out;
+  }
+  function toggleWeeklyCheck(id, idx, count){
+    const arr = getWeeklyChecks(id, count);
+    arr[idx] = !arr[idx];
+    lsSet('weekly_' + id, arr.map(v => v ? '1' : '0').join(','));
+    return arr;
+  }
+
+  // --- Data de início de cada lição, para calcular qual "dia" é hoje ---
+  function getStartDate(id){
+    let d = lsGet('start_' + id, '');
+    if(!d){
+      d = new Date().toISOString().slice(0,10);
+      lsSet('start_' + id, d);
+    }
+    return d;
+  }
+  function computeTodayDayNumber(id){
+    const startStr = getStartDate(id);
+    const start = new Date(startStr + 'T00:00:00');
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.round((todayMid - start) / 86400000);
+    return Math.min(7, Math.max(1, diffDays + 1));
+  }
+
+  // --- Versículo para memorizar ---
+  function getMemorized(id){ return lsGet('memorize_' + id, '0') === '1'; }
+  function setMemorized(id, val){ lsSet('memorize_' + id, val ? '1' : '0'); }
+
+  function countDone(){
+    let c = 0;
+    LESSONS.forEach(l => { if(isDone(l.id)) c++; });
+    return c;
+  }
+  function countNotes(){
+    let c = 0;
+    LESSONS.forEach(l => { if(getNotes(l.id).trim().length > 0) c++; });
+    return c;
+  }
+
+  /* =====================================================
+     3. TOAST
+  ===================================================== */
+  function showToast(msg, type){
+    const wrap = document.getElementById('toastWrap');
+    const t = document.createElement('div');
+    t.className = 'toast' + (type === 'warn' ? ' warn' : '');
+    t.innerHTML = (type==='warn' ? '⚠️ ' : '✅ ') + msg;
+    wrap.appendChild(t);
+    setTimeout(() => { t.remove(); }, 2900);
+  }
+
+  /* =====================================================
+     4. LICENÇA / BLOQUEIO
+  ===================================================== */
+  const lockScreen = document.getElementById('lockScreen');
+  const appEl = document.getElementById('app');
+  const licenseInput = document.getElementById('licenseInput');
+  const licenseError = document.getElementById('licenseError');
+
+  // Armazenamento à prova de falhas: alguns navegadores (modo privado,
+  // abertura via file://, cookies/terceiros bloqueados) lançam exceção ao
+  // tocar no localStorage. Sem tratamento, isso interrompia o desbloqueio
+  // silenciosamente. Aqui, sempre há um fallback em memória para a sessão atual.
+  let memoryUnlocked = false;
+  let storageAvailable = true;
+  function safeGetUnlock(){
+    try{
+      return localStorage.getItem(LS_UNLOCK_KEY) === 'true';
+    }catch(e){
+      storageAvailable = false;
+      return memoryUnlocked;
+    }
+  }
+  function safeSetUnlock(value){
+    memoryUnlocked = value;
+    try{
+      if(value){ localStorage.setItem(LS_UNLOCK_KEY, 'true'); }
+      else{ localStorage.removeItem(LS_UNLOCK_KEY); }
+    }catch(e){
+      storageAvailable = false;
+    }
+  }
+
+  function checkUnlock(){
+    if(safeGetUnlock()){
+      unlockApp(false);
+    }else{
+      lockScreen.style.display = 'flex';
+      appEl.style.display = 'none';
+    }
+  }
+
+  function unlockApp(showMsg){
+    // Normaliza a UI independentemente do resultado do armazenamento —
+    // a chave já foi validada antes de chegar aqui.
+    lockScreen.style.display = 'none';
+    appEl.style.display = 'flex';
+    try{
+      renderAll();
+    }catch(e){
+      console.error('Erro ao renderizar o app:', e);
+    }
+    if(showMsg){
+      showToast('Acesso liberado. Bons estudos!');
+      if(!storageAvailable){
+        showToast('Não foi possível salvar o acesso neste navegador. Talvez seja necessário inserir a chave novamente na próxima visita.', 'warn');
+      }
+    }
+  }
+
+  document.getElementById('unlockBtn').addEventListener('click', tryUnlock);
+  licenseInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      tryUnlock();
+    }
+  });
+
+  function tryUnlock(){
+    try{
+      // Remove espaços, quebras de linha e caracteres invisíveis que possam
+      // ter vindo de autocomplete/teclados virtuais antes de comparar.
+      const val = licenseInput.value.replace(/\s+/g, '').toUpperCase();
+      const expected = ACCESS_KEY.replace(/\s+/g, '').toUpperCase();
+      if(val.length === 0){
+        licenseError.textContent = 'Digite a chave de acesso.';
+        return;
+      }
+      if(val === expected){
+        licenseError.textContent = '';
+        safeSetUnlock(true);
+        unlockApp(true);
+      }else{
+        licenseError.textContent = 'Chave inválida. Verifique e tente novamente.';
+        licenseInput.focus();
+        licenseInput.select();
+      }
+    }catch(err){
+      console.error('Erro ao validar a chave:', err);
+      licenseError.textContent = 'Ocorreu um erro inesperado. Tente novamente.';
+    }
+  }
+
+  document.getElementById('headerLockBtn').addEventListener('click', doLogout);
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+  function doLogout(){
+    if(confirm('Deseja sair e bloquear o aplicativo? Seu progresso e anotações permanecem salvos neste dispositivo.')){
+      safeSetUnlock(false);
+      licenseInput.value = '';
+      licenseError.textContent = '';
+      lockScreen.style.display = 'flex';
+      appEl.style.display = 'none';
+    }
+  }
+
+  /* =====================================================
+     5. NAVEGAÇÃO / VIEWS
+  ===================================================== */
+  const views = ['home','lessons','reader','progress','settings'];
+  let currentReaderId = null;
+
+  function goToView(name){
+    views.forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('active', v === name);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === name);
+    });
+    window.scrollTo(0,0);
+    if(name === 'home') renderHome();
+    if(name === 'lessons') renderLessonList();
+    if(name === 'progress') renderProgress();
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => goToView(btn.dataset.view));
+  });
+
+  /* =====================================================
+     6. RENDER: HOME
+  ===================================================== */
+  function renderHome(){
+    const done = countDone();
+    const pct = Math.round((done / TOTAL_LESSONS) * 100);
+    document.getElementById('homeProgressFill').style.width = pct + '%';
+    document.getElementById('homeProgressLabel').textContent = done + ' de ' + TOTAL_LESSONS + ' lições concluídas';
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('statPct').textContent = pct + '%';
+    document.getElementById('statNotes').textContent = countNotes();
+
+    const nextLesson = LESSONS.find(l => !isDone(l.id)) || LESSONS[0];
+    const continueBtn = document.getElementById('continueBtn');
+    continueBtn.textContent = (done === 0 ? 'Começar Estudo →' : (done === TOTAL_LESSONS ? 'Revisar Lições →' : 'Continuar: ' + nextLesson.title + ' →'));
+    continueBtn.onclick = () => openLesson(nextLesson.id);
+
+    const list = document.getElementById('homeLessonList');
+    list.innerHTML = '';
+    LESSONS.slice(0,4).forEach(l => list.appendChild(buildLessonCard(l)));
+  }
+
+  function buildLessonCard(l){
+    const done = isDone(l.id);
+    const card = document.createElement('div');
+    card.className = 'lesson-card' + (done ? ' done' : '');
+    card.innerHTML = `
+      <div class="lesson-num">${done ? '✓' : l.id}</div>
+      <div class="lesson-info">
+        <h4>${l.module}: ${l.title}</h4>
+        <div class="desc">${l.desc}</div>
+      </div>
+      ${done ? '<div class="lesson-check">✓</div>' : ''}
+    `;
+    card.addEventListener('click', () => openLesson(l.id));
+    return card;
+  }
+
+  /* =====================================================
+     7. RENDER: LISTA DE LIÇÕES
+  ===================================================== */
+  function renderLessonList(){
+    const list = document.getElementById('fullLessonList');
+    list.innerHTML = '';
+    LESSONS.forEach(l => list.appendChild(buildLessonCard(l)));
+  }
+
+  /* =====================================================
+     8. RENDER: LEITOR
+  ===================================================== */
+  function buildReaderHTML(l){
+    const id = l.id;
+    const personalList = l.personal.map(q => `<li>${q}</li>`).join('');
+    const groupList = l.group.map(q => `<li>${q}</li>`).join('');
+
+    const applyChecks = getApplyChecks(id, l.apply.length);
+    const applyList = l.apply.map((a, i) => {
+      const checked = applyChecks[i];
+      return `<div class="apply-item ${checked ? 'checked' : ''}" data-apply-idx="${i}">
+          <span class="tick ${checked ? 'on' : ''}">${checked ? '✓' : ''}</span>
+          <span class="apply-text">${a}</span>
+        </div>`;
+    }).join('');
+
+    const weeklyChecks = getWeeklyChecks(id, l.weekly.length);
+    const todayDay = computeTodayDayNumber(id);
+    const weeklyGrid = l.weekly.map((d, i) => {
+      const checked = weeklyChecks[i];
+      const isToday = d.day === todayDay && !checked;
+      return `
+        <div class="day-card ${checked ? 'checked' : ''} ${isToday ? 'today' : ''}" data-weekly-idx="${i}" data-weekly-day="${d.day}">
+          <div class="day-top">
+            <span class="day-num">DIA ${d.day}</span>
+            ${isToday ? '<span class="today-badge">HOJE</span>' : ''}
+            ${checked ? '<span class="day-check">✓</span>' : ''}
+          </div>
+          <div class="day-ref">${d.ref}</div>
+          <div class="day-desc">${d.desc}</div>
+        </div>`;
+    }).join('');
+
+    const memorized = getMemorized(id);
+
+    return `
+      <div class="verse-box"><span class="vb-label">📖 Versículo-chave</span>${l.verseText}<span class="vb-ref">— ${l.verseRef}</span></div>
+      ${l.body}
+      <div class="section-heading"><span class="diamond">◆</span> Para Refletir</div>
+      <div class="reflect-box"><strong>Perguntas Pessoais</strong><ul>${personalList}</ul></div>
+      <div class="group-box"><strong>Perguntas para Reflexão em Grupo</strong><ul>${groupList}</ul></div>
+      <div class="section-heading"><span class="diamond">◆</span> Aplicação Prática</div>
+      <div class="weekly-hint">Toque em cada item para marcar como feito.</div>
+      <div class="apply-box">${applyList}</div>
+      <div class="section-heading"><span class="diamond">◆</span> Leitura Bíblica para a Semana</div>
+      <div class="weekly-hint">Sete leituras diárias — toque em cada dia para marcar como lido.</div>
+      <div class="weekly-grid">${weeklyGrid}</div>
+      <div class="memorize-box">
+        <div class="label">Versículo para Memorizar</div>
+        <div class="text">${l.memorizeText}</div>
+        <div class="ref">— ${l.memorizeRef}</div>
+        <button class="memo-btn ${memorized ? 'on' : ''}" data-memo-toggle="${id}">${memorized ? '✓ Memorizado' : 'Marcar como memorizado'}</button>
+      </div>
+    `;
+  }
+
+  function openLesson(id){
+    currentReaderId = id;
+    const l = LESSONS.find(x => x.id === id);
+    if(!l) return;
+
+    document.getElementById('readerTag').textContent = l.module;
+    document.getElementById('readerTitle').textContent = l.title;
+    document.getElementById('readerBody').innerHTML = buildReaderHTML(l);
+
+    document.getElementById('notesArea').value = getNotes(id);
+    document.getElementById('notesSaved').textContent = '\u00A0';
+
+    updateCompleteBtn();
+    updateReaderNav();
+    goToView('reader');
+  }
+
+  function updateCompleteBtn(){
+    const btn = document.getElementById('completeBtn');
+    const done = isDone(currentReaderId);
+    btn.textContent = done ? '✓ Lição Concluída' : '✓ Marcar como Concluída';
+    btn.className = 'btn complete-toggle ' + (done ? 'btn-outline' : 'btn-green');
+  }
+
+  document.getElementById('completeBtn').addEventListener('click', function(){
+    const nowDone = !isDone(currentReaderId);
+    setDone(currentReaderId, nowDone);
+    updateCompleteBtn();
+    showToast(nowDone ? 'Lição marcada como concluída!' : 'Lição desmarcada.');
+  });
+
+  let notesTimer = null;
+  document.getElementById('notesArea').addEventListener('input', function(e){
+    clearTimeout(notesTimer);
+    const val = e.target.value;
+    notesTimer = setTimeout(() => {
+      setNotes(currentReaderId, val);
+      document.getElementById('notesSaved').textContent = 'Anotação salva automaticamente ✓';
+    }, 500);
+  });
+
+  function updateReaderNav(){
+    const idx = LESSONS.findIndex(l => l.id === currentReaderId);
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevLbl = document.getElementById('prevLbl');
+    const nextLbl = document.getElementById('nextLbl');
+
+    if(idx > 0){
+      prevBtn.disabled = false;
+      prevLbl.textContent = LESSONS[idx-1].title;
+    }else{
+      prevBtn.disabled = true;
+      prevLbl.textContent = '';
+    }
+    if(idx < LESSONS.length - 1){
+      nextBtn.disabled = false;
+      nextBtn.classList.add('next-active');
+      nextLbl.textContent = LESSONS[idx+1].title;
+    }else{
+      nextBtn.disabled = true;
+      nextBtn.classList.remove('next-active');
+      nextLbl.textContent = 'Fim do curso';
+    }
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){
+    const idx = LESSONS.findIndex(l => l.id === currentReaderId);
+    if(idx > 0) openLesson(LESSONS[idx-1].id);
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    const idx = LESSONS.findIndex(l => l.id === currentReaderId);
+    if(idx < LESSONS.length - 1) openLesson(LESSONS[idx+1].id);
+  });
+  document.getElementById('backToListBtn').addEventListener('click', function(){
+    goToView('lessons');
+  });
+
+  // Clique único, delegado, para os três novos elementos interativos do
+  // leitor: checklist de Aplicação Prática, checklist de Leitura Semanal,
+  // e botão de "Marcar como memorizado". Atualiza só o elemento clicado —
+  // não recarrega a seção inteira, para não perder a posição de rolagem.
+  document.getElementById('readerBody').addEventListener('click', function(e){
+    const l = LESSONS.find(x => x.id === currentReaderId);
+    if(!l) return;
+
+    const applyEl = e.target.closest('[data-apply-idx]');
+    if(applyEl){
+      const idx = parseInt(applyEl.getAttribute('data-apply-idx'), 10);
+      const arr = toggleApplyCheck(currentReaderId, idx, l.apply.length);
+      const checked = arr[idx];
+      applyEl.classList.toggle('checked', checked);
+      const tick = applyEl.querySelector('.tick');
+      tick.classList.toggle('on', checked);
+      tick.textContent = checked ? '✓' : '';
+      return;
+    }
+
+    const dayEl = e.target.closest('[data-weekly-idx]');
+    if(dayEl){
+      const idx = parseInt(dayEl.getAttribute('data-weekly-idx'), 10);
+      const dayNum = parseInt(dayEl.getAttribute('data-weekly-day'), 10);
+      const arr = toggleWeeklyCheck(currentReaderId, idx, l.weekly.length);
+      const checked = arr[idx];
+      dayEl.classList.toggle('checked', checked);
+
+      let checkSpan = dayEl.querySelector('.day-check');
+      let badgeSpan = dayEl.querySelector('.today-badge');
+      const top = dayEl.querySelector('.day-top');
+
+      if(checked){
+        if(!checkSpan){
+          checkSpan = document.createElement('span');
+          checkSpan.className = 'day-check';
+          checkSpan.textContent = '✓';
+          top.appendChild(checkSpan);
+        }
+        if(badgeSpan){ badgeSpan.remove(); }
+        dayEl.classList.remove('today');
+      }else{
+        if(checkSpan){ checkSpan.remove(); }
+        const todayDay = computeTodayDayNumber(currentReaderId);
+        if(dayNum === todayDay){
+          dayEl.classList.add('today');
+          if(!dayEl.querySelector('.today-badge')){
+            const b = document.createElement('span');
+            b.className = 'today-badge';
+            b.textContent = 'HOJE';
+            top.insertBefore(b, top.querySelector('.day-check'));
+          }
+        }
+      }
+      return;
+    }
+
+    const memoBtn = e.target.closest('[data-memo-toggle]');
+    if(memoBtn){
+      const nowOn = !getMemorized(currentReaderId);
+      setMemorized(currentReaderId, nowOn);
+      memoBtn.classList.toggle('on', nowOn);
+      memoBtn.textContent = nowOn ? '✓ Memorizado' : 'Marcar como memorizado';
+      return;
+    }
+  });
+
+  /* =====================================================
+     9. RENDER: PROGRESSO
+  ===================================================== */
+  function renderProgress(){
+    const done = countDone();
+    const pct = Math.round((done / TOTAL_LESSONS) * 100);
+    document.getElementById('progHeadline').textContent = pct + '% concluído';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progSub').textContent =
+      pct === 100 ? 'Parabéns! Você concluiu todo o curso.' :
+      (pct === 0 ? 'Você ainda não começou. Que tal iniciar hoje?' : done + ' de ' + TOTAL_LESSONS + ' lições concluídas. Continue!');
+
+    const list = document.getElementById('progressList');
+    list.innerHTML = '';
+    LESSONS.forEach(l => {
+      const row = document.createElement('div');
+      row.className = 'progress-lesson-row';
+      const d = isDone(l.id);
+      row.innerHTML = `
+        <div class="dot ${d ? 'done' : ''}"></div>
+        <span>${l.module}: ${l.title}</span>
+        <div class="pct">${d ? 'Concluída' : 'Pendente'}</div>
+      `;
+      row.addEventListener('click', () => openLesson(l.id));
+      list.appendChild(row);
+    });
+  }
+
+  /* =====================================================
+     10. BACKUP: EXPORTAR / IMPORTAR
+  ===================================================== */
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    const data = {};
+    for(let i = 0; i < localStorage.length; i++){
+      const key = localStorage.key(i);
+      if(key && key.indexOf(LS_PREFIX) === 0){
+        data[key] = localStorage.getItem(key);
+      }
+    }
+    // também inclui a flag de desbloqueio, caso o usuário queira restaurar em outro dispositivo já liberado
+    data[LS_UNLOCK_KEY] = localStorage.getItem(LS_UNLOCK_KEY);
+
+    const payload = {
+      app: 'Fundamentos da Fé Cristã',
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = 'ffc-backup-' + dateStr + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    showToast('Backup exportado com sucesso!');
+  });
+
+  document.getElementById('importBtn').addEventListener('click', function(){
+    document.getElementById('importFile').click();
+  });
+
+  document.getElementById('importFile').addEventListener('change', function(e){
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt){
+      try{
+        const parsed = JSON.parse(evt.target.result);
+        const data = parsed && parsed.data ? parsed.data : parsed;
+        if(!data || typeof data !== 'object'){
+          throw new Error('Formato inválido');
+        }
+        Object.keys(data).forEach(key => {
+          if(key.indexOf(LS_PREFIX) === 0 || key === LS_UNLOCK_KEY){
+            localStorage.setItem(key, data[key]);
+          }
+        });
+        showToast('Backup restaurado com sucesso!');
+        renderAll();
+        goToView('home');
+      }catch(err){
+        showToast('Não foi possível ler este arquivo de backup.', 'warn');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('resetProgressBtn').addEventListener('click', function(){
+    if(confirm('Isso apagará todo o progresso e todas as anotações deste dispositivo. Deseja continuar?')){
+      LESSONS.forEach(l => {
+        lsRemove('done_' + l.id);
+        lsRemove('notes_' + l.id);
+      });
+      showToast('Progresso zerado.', 'warn');
+      renderAll();
+      goToView('home');
+    }
+  });
+
+  /* =====================================================
+     11. RENDER GERAL
+  ===================================================== */
+  function renderAll(){
+    renderHome();
+    renderLessonList();
+    renderProgress();
+    const stamp = document.getElementById('buildStamp');
+    if(stamp) stamp.textContent = 'Build: ' + BUILD_ID;
+  }
+
+  /* =====================================================
+     12. PWA: MANIFEST INLINE (via Blob)
+  ===================================================== */
+  (function setupManifest(){
+    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="20" fill="#1E4A38"/>
+      <rect x="46" y="20" width="8" height="60" fill="#B8863E"/>
+      <rect x="24" y="38" width="52" height="8" fill="#B8863E"/>
+    </svg>`;
+    const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+
+    const manifest = {
+      name: 'Fundamentos da Fé Cristã',
+      short_name: 'Fé Cristã',
+      description: 'Curso de discipulado cristão offline: estude os fundamentos da fé no seu ritmo.',
+      start_url: '.',
+      scope: '.',
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#FAF8F3',
+      theme_color: '#1E4A38',
+      icons: [
+        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+    document.getElementById('manifestLink').setAttribute('href', URL.createObjectURL(manifestBlob));
+    document.getElementById('appleTouchIcon').setAttribute('href', iconUrl);
+    document.getElementById('faviconLink').setAttribute('href', iconUrl);
+  })();
+
+  /* =====================================================
+     13. PWA: SERVICE WORKER INLINE (via Blob) — FUNCIONA OFFLINE
+  ===================================================== */
+  (function setupServiceWorker(){
+    if(!('serviceWorker' in navigator)) return;
+
+    // IMPORTANTE: CACHE_NAME é versionado (v2). Sempre que o conteúdo do
+    // app for alterado no futuro, incremente este número (v3, v4...) para
+    // forçar a limpeza de qualquer cache antigo em navegadores que já
+    // tinham o app instalado.
+    const swSource = `
+      const CACHE_NAME = 'ffc-cache-v3';
+      self.addEventListener('install', function(event){
+        self.skipWaiting();
+      });
+      self.addEventListener('activate', function(event){
+        event.waitUntil(
+          caches.keys().then(function(names){
+            return Promise.all(
+              names.filter(function(n){ return n !== CACHE_NAME; })
+                   .map(function(n){ return caches.delete(n); })
+            );
+          }).then(function(){ return self.clients.claim(); })
+        );
+      });
+      // Estratégia "rede primeiro, cache como reserva": sempre tenta buscar
+      // a versão mais recente do app pela internet. Só usa a cópia salva em
+      // cache quando o dispositivo estiver genuinamente offline. Isso evita
+      // que uma versão antiga do app fique "presa" no dispositivo do aluno.
+      self.addEventListener('fetch', function(event){
+        if(event.request.method !== 'GET') return;
+        event.respondWith(
+          fetch(event.request).then(function(response){
+            if(response && response.status === 200){
+              const clone = response.clone();
+              caches.open(CACHE_NAME).then(function(cache){
+                cache.put(event.request, clone);
+              });
+            }
+            return response;
+          }).catch(function(){
+            return caches.match(event.request);
+          })
+        );
+      });
+    `;
+
+    try{
+      const swBlob = new Blob([swSource], {type: 'application/javascript'});
+      const swUrl = URL.createObjectURL(swBlob);
+      window.addEventListener('load', function(){
+        // Limpa registros e caches de versões anteriores do app (ex.: de
+        // testes com a versão anterior, que continha a estratégia
+        // "cache primeiro" e podia prender uma cópia antiga da página).
+        // Isso garante que o dispositivo comece do zero com a versão atual.
+        Promise.resolve()
+          .then(function(){
+            if('caches' in window){
+              return caches.keys().then(function(names){
+                return Promise.all(names.map(function(n){
+                  return n === 'ffc-cache-v3' ? Promise.resolve() : caches.delete(n);
+                }));
+              });
+            }
+          })
+          .catch(function(){ /* ignora falhas de limpeza */ })
+          .then(function(){
+            return navigator.serviceWorker.register(swUrl, { scope: './' });
+          })
+          .then(function(reg){
+            console.log('Service Worker (inline) registrado com sucesso.');
+            // Se um novo Service Worker assumir o controle, recarrega a
+            // página automaticamente para garantir que a versão mais
+            // recente do app esteja sempre em uso.
+            if(reg){
+              reg.addEventListener && reg.addEventListener('updatefound', function(){});
+            }
+          })
+          .catch(function(err){
+            console.log('Falha ao registrar Service Worker:', err);
+          });
+      });
+
+      let refreshedOnce = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if(refreshedOnce) return;
+        refreshedOnce = true;
+      });
+    }catch(e){
+      console.log('Service Worker inline não suportado neste navegador.', e);
+    }
+  })();
+
+  /* =====================================================
+     14. INICIALIZAÇÃO
+  ===================================================== */
+  checkUnlock();
+
+})();
+</script>
+</body>
+</html>
